@@ -5,6 +5,17 @@ Pterodactyl Wings alkalmazássablonok • Application templates for Pterodactyl 
 | Alkalmazás / Application | Állapot / Status |
 | --- | --- |
 | [ViLo Eggs Catalog](eggs-catalog/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/eggs-catalog.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/eggs-catalog/egg-eggs-catalog.json) |
+| [Baserow](baserow/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/baserow.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/baserow/egg-baserow.json) |
+| [Zammad](zammad/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/zammad.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/zammad/egg-zammad.json) |
+| [Cal.com](calcom/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/calcom.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/calcom/egg-calcom.json) |
+| [GLPI](glpi/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/glpi.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/glpi/egg-glpi.json) |
+| [Invoice Ninja](invoice-ninja/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/invoice-ninja.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/invoice-ninja/egg-invoice-ninja.json) |
+| [Snipe-IT](snipe-it/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/snipe-it.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/snipe-it/egg-snipe-it.json) |
+| [Documenso](documenso/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/documenso.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/documenso/egg-documenso.json) |
+| [Paperless-ngx](paperless-ngx/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/paperless-ngx.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/paperless-ngx/egg-paperless-ngx.json) |
+| [n8n](n8n/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/n8n.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/n8n/egg-n8n.json) |
+| [Wiki.js](wiki-js/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/wiki-js.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/wiki-js/egg-wiki-js.json) |
+| [Vikunja](vikunja/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/vikunja.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/vikunja/egg-vikunja.json) |
 | [Ollama](ollama/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/ollama.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/ollama/egg-ollama.json) |
 | [Typesense](typesense/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/typesense.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/typesense/egg-typesense.json) |
 | [Qdrant](qdrant/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/qdrant.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/qdrant/egg-qdrant.json) |
