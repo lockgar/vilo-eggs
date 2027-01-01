@@ -2,7 +2,7 @@ name: Anonymous catalog checks
 on:
   workflow_dispatch:
   push:
-    paths: ['.github/workflows/catalog.yml']
+    paths: ['.github/workflows/catalog.yml', 'tested-images.json']
 permissions:
   contents: read
 jobs:
@@ -17,7 +17,9 @@ jobs:
           failed=0
           for egg in */egg-*.json; do
             tag=$(jq -er '.docker_images|first(.[])' "$egg")
-            if docker manifest inspect "$tag" > /dev/null; then
+            name=${egg%%/*}
+            digest=$(jq -er --arg name "$name" '.[$name]' tested-images.json)
+            if docker manifest inspect "$tag" > /dev/null && docker manifest inspect "${tag%:*}@$digest" > /dev/null; then
               echo "AVAILABLE $tag"
             else
               echo "UNAVAILABLE $tag"

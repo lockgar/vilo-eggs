@@ -26,3 +26,19 @@ A teszt bejelentkezés nélkül tölti le az image-et, majd két konténert ind�
 
 The test pulls the image anonymously and starts two successive containers sharing the same data directory. Wings validation is pending.
 
+
+## Tesztelt image-ek / Tested images
+
+A [tesztelt image-ek listája](tested-images.json) pillanatfelvétel. A test-1 címke új buildnél változhat. Az alábbi parancs az ellenőrzött buildet tölti le, és kiírja a teljes hivatkozását. Az Egg alapértelmezett címkéjét külön kell átállítani a panelen.
+
+The [digest list](tested-images.json) is a snapshot. The test-1 tag can change. This command downloads the recorded build and prints its exact reference. Set that reference separately in the panel to pin it.
+
+```bash
+bash ci/pull-tested.sh uptime-kuma
+```
+
+## Teszthatárok / Test scope
+
+A CI amd64 Linuxon ellenőrzi az indítást és HTTP-választ két konténerben, azonos adatkönyvtárral, root jog és írható rendszerpartíció nélkül. A Wings importot, az adat-visszaállítást és a teljes webes beállítást külön ellenőrizd. Az OSRM monacói, a Nominatim generált kis térképet használ a tesztben. Az adminisztrációs felületeket első indítás előtt védd hálózati korlátozással. A tesztkiadásokhoz ne használj éles titkokat.
+
+CI checks startup and HTTP response on Linux amd64 twice with shared storage, non-root UID and read-only root filesystem. Validate Wings import, restore and full setup separately. OSRM uses Monaco and Nominatim uses a synthetic map in CI. Restrict administrative interfaces before first boot. Do not use production secrets with test builds.
