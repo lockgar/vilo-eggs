@@ -31,7 +31,7 @@
     {
       "name": "DB_HOST",
       "env_variable": "DB_HOST",
-      "description": "MariaDB hostname",
+      "description": "MySQL 8.0 (utf8mb4_bin) hostname",
       "default_value": "",
       "user_viewable": true,
       "user_editable": true,
@@ -61,7 +61,7 @@
     {
       "name": "DB_PASSWORD",
       "env_variable": "DB_PASSWORD",
-      "description": "MariaDB password",
+      "description": "MySQL 8.0 (utf8mb4_bin) password",
       "default_value": "",
       "user_viewable": false,
       "user_editable": false,
