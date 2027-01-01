@@ -20,6 +20,14 @@ fi
 cd www
 mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache logs rrd
 touch .env
+export LIBRENMS_USER="$(php -r 'echo posix_getpwuid(posix_geteuid())["name"] ?? "";')"
 php artisan migrate --force
 (while sleep 60; do php artisan schedule:run; done) &
-exec php -d session.save_path="$TMPDIR" -S "0.0.0.0:$SERVER_PORT" -t html html/index.php
+cat > "$TMPDIR/router.php" <<'PHP'
+<?php
+$root=realpath($_SERVER["DOCUMENT_ROOT"]);
+$file=realpath($root.rawurldecode(parse_url($_SERVER["REQUEST_URI"], PHP_URL_PATH)));
+if ($file && strpos($file,$root."/")===0 && is_file($file) && !preg_match("/\\.php$/i",$file)) return false;
+require $root."/index.php";
+PHP
+exec php -d session.save_path="$TMPDIR" -S "0.0.0.0:$SERVER_PORT" -t html "$TMPDIR/router.php"
