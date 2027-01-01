@@ -19,3 +19,13 @@ rustdesk-server|RustDesk Server|Hálózat|Saját azonosító- és közvetítősz
 speedtest-tracker|Speedtest Tracker|Hálózat|Internetkapcsolatok sebességmérése és eredményeik követése.
 zabbix|Zabbix|Monitoring|Szerverek, hálózatok és alkalmazások felügyelete riasztásokkal.
 eggs-catalog|ViLo Eggs|Eszközök|A teljes alkalmazáskatalógus saját Pterodactyl szerveren, automatikus GitHub-szinkronnal.
+caddy|Caddy|Hálózat|Statikus weboldalak kiszolgálása a saját panelről.
+prometheus|Prometheus|Monitoring|Idősoros metrikák gyűjtése és lekérdezése.
+victoriametrics|VictoriaMetrics|Monitoring|Metrikák tárolása és elemzése egyetlen szerveren.
+adminer|Adminer|Fejlesztés|Webes kezelőfelület külső adatbázisokhoz.
+swagger-ui|Swagger UI|Fejlesztés|Interaktív API-dokumentáció saját OpenAPI-leírásból.
+navidrome|Navidrome|Média|Saját zenei gyűjtemény böngészése és lejátszása.
+code-server|code-server|Fejlesztés|Böngészős kódszerkesztő saját munkakönyvtárral.
+qdrant|Qdrant|Adatbázisok|Vektoradatbázis hasonlósági kereséshez.
+typesense|Typesense|Adatbázisok|Gyors szöveges keresés és találatszűrés alkalmazásokhoz.
+ollama|Ollama|AI|Helyi nyelvi modellek kiszolgálása HTTP API-n át.

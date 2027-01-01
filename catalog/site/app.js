@@ -2,6 +2,17 @@ const $=s=>document.querySelector(s),grid=$('#grid'),q=$('#q'),modal=$('dialog')
 let data=[],cat='',sort=$('#sort');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const glyphs={
+'eggs-catalog':['65efca','M12 2C7 2 3 12 4 16C6 24 18 24 20 16C21 12 17 2 12 2ZM8 13L12 17L16 10'],
+caddy:['5fc8ff','M19 6A9 9 0 1 0 19 18M12 12H22M18 8L22 12L18 16'],
+prometheus:['ff9367','M5 18C0 10 10 10 9 2Q17 5 15 11L19 7Q23 14 19 18ZM8 22H16'],
+victoriametrics:['a994ff','M2 5L12 21L22 5M8 5L12 12L16 5'],
+adminer:['79c7ff','M4 6A8 3 0 1 0 20 6A8 3 0 1 0 4 6V18C4 22 20 22 20 18V6M4 12C4 16 20 16 20 12'],
+'swagger-ui':['a7df59','M8 3Q4 3 5 9L2 12L5 15Q4 21 8 21M16 3Q20 3 19 9L22 12L19 15Q20 21 16 21M10 12H14'],
+navidrome:['ef88c1','M9 17V6L21 3V15M9 17A3 3 0 1 0 9 18M21 15A3 3 0 1 0 21 16'],
+'code-server':['6cbaff','M3 6L18 19L22 17V6L18 4L3 17M18 4V19'],
+qdrant:['ee637f','M12 2L21 7V17L12 22L3 17V7ZM3 7L12 12L21 7M12 12V22M16 15L22 21'],
+typesense:['ff976a','M3 4H21M12 4V20M8 20H16'],
+ollama:['d3dbed','M5 19V9L4 2Q9 2 10 7H14Q15 2 20 2L19 9V19Q12 24 5 19ZM9 12V13M15 12V13M11 17H13'],
 'uptime-kuma':['62ebbb','M2 12H7L10 4L14 20L17 12H22'],
 grafana:['ff993f','M21 19V9M15 19V4M9 19V12M3 19V16'],
 vaultwarden:['8aaaff','M12 2L21 6V12Q20 19 12 22Q4 19 3 12V6ZM12 10V14'],
