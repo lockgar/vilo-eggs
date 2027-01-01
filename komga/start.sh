@@ -13,8 +13,4 @@ ready /
 mkdir -p config library
 export SERVER_PORT KOMGA_CONFIGDIR="$HOME/config" JAVA_TOOL_OPTIONS="-Duser.home=$HOME"
 cd /app
-jar=$(find /app -name 'komga*.jar' | head -1)
-if [ -n "$jar" ]; then exec java -jar "$jar"; fi
-if [ -f /app/jib-main-class-file ]; then exec java -cp "$(cat /app/jib-classpath-file)" "$(cat /app/jib-main-class-file)"; fi
-ls /app
-exec java -cp '/app/resources:/app/classes:/app/libs/*' org.gotson.komga.KomgaApplicationKt
+exec java -jar application.jar

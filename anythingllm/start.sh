@@ -10,7 +10,7 @@ ready() {
   (while ! curl -fsS --max-time 3 "http://127.0.0.1:$SERVER_PORT$1" >/dev/null 2>&1; do sleep 2; done; echo "ViLo ready") &
 }
 [ "${#SERVICE_PASSWORD}" -ge 24 ] || exit 1
-ready /
+ready /api/ping
 mkdir -p storage
 touch storage/.env
 export STORAGE_DIR="$HOME/storage" SERVER_PORT JWT_SECRET="$SERVICE_PASSWORD" DISABLE_TELEMETRY=true

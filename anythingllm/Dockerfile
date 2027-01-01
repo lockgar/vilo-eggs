@@ -1,5 +1,6 @@
 FROM mintplexlabs/anythingllm:latest
 USER root
+RUN chmod -R a+rX /app
 RUN if command -v apk; then apk add --no-cache curl tini; else apt-get update && apt-get install -y --no-install-recommends curl ca-certificates tini && rm -rf /var/lib/apt/lists/*; fi
 RUN rm -f /app/server/.env && ln -s /home/container/storage/.env /app/server/.env
 LABEL org.opencontainers.image.source="https://github.com/lockgar/vilo-eggs"

@@ -18,7 +18,7 @@ jobs:
         with:
           persist-credentials: false
       - run: docker build --pull -t "$IMAGE" snapcast
-      - run: bash ci/test.sh snapcast
+      - run: bash snapcast/check.sh snapcast
       - if: github.ref == 'refs/heads/main'
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}

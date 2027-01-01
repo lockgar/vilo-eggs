@@ -9,7 +9,8 @@ mkdir -p "$TMPDIR"
 ready() {
   (while ! curl -fsS --max-time 3 "http://127.0.0.1:$SERVER_PORT$1" >/dev/null 2>&1; do sleep 2; done; echo "ViLo ready") &
 }
-ready /
+mkdir -p data
+(until curl -fsS -H "Content-Type: application/json" -d '{"id":1,"jsonrpc":"2.0","method":"Server.GetStatus"}' "http://127.0.0.1:$SERVER_PORT/jsonrpc" 2>/dev/null | grep -q result; do sleep 2; done; echo "ViLo ready") &
 [ -p stream ] || mkfifo stream
 cat >snapserver.conf <<EOF
 [http]
