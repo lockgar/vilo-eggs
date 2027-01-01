@@ -3,8 +3,18 @@
 Pterodactyl Wings alkalmazássablonok • Application templates for Pterodactyl Wings
 
 | Alkalmazás / Application | Állapot / Status |
-| [ViLo Eggs Catalog](eggs-catalog/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/eggs-catalog.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/eggs-catalog/egg-eggs-catalog.json) |
 | --- | --- |
+| [ViLo Eggs Catalog](eggs-catalog/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/eggs-catalog.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/eggs-catalog/egg-eggs-catalog.json) |
+| [Ollama](ollama/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/ollama.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/ollama/egg-ollama.json) |
+| [Typesense](typesense/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/typesense.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/typesense/egg-typesense.json) |
+| [Qdrant](qdrant/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/qdrant.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/qdrant/egg-qdrant.json) |
+| [code-server](code-server/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/code-server.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/code-server/egg-code-server.json) |
+| [Navidrome](navidrome/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/navidrome.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/navidrome/egg-navidrome.json) |
+| [Swagger UI](swagger-ui/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/swagger-ui.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/swagger-ui/egg-swagger-ui.json) |
+| [Adminer](adminer/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/adminer.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/adminer/egg-adminer.json) |
+| [VictoriaMetrics](victoriametrics/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/victoriametrics.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/victoriametrics/egg-victoriametrics.json) |
+| [Prometheus](prometheus/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/prometheus.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/prometheus/egg-prometheus.json) |
+| [Caddy](caddy/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/caddy.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/caddy/egg-caddy.json) |
 | [uptime-kuma](uptime-kuma/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/uptime-kuma.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/uptime-kuma/egg-uptime-kuma.json) |
 | [grafana](grafana/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/grafana.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/grafana/egg-grafana.json) |
 | [gitea](gitea/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/gitea.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/gitea/egg-gitea.json) |
