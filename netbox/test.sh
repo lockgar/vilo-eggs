@@ -1,4 +1,4 @@
-path=/
+path=/login/
 args+=(-e SERVICE_PASSWORD="$(openssl rand -hex 32)")
 pw=$(openssl rand -hex 18)
 docker network create testnet

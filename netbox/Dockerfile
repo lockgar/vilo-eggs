@@ -1,5 +1,6 @@
 FROM netboxcommunity/netbox:latest
 USER root
+RUN sed -i 's/--host "::"/--host "0.0.0.0"/' /opt/netbox/launch-netbox.sh
 RUN if command -v apk; then apk add --no-cache curl tini; else apt-get update && apt-get install -y --no-install-recommends curl ca-certificates tini && rm -rf /var/lib/apt/lists/*; fi
 
 LABEL org.opencontainers.image.source="https://github.com/lockgar/vilo-eggs"

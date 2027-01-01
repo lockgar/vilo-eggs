@@ -15,4 +15,5 @@ export CB_SERVER_PORT="$SERVER_PORT" CB_WORKSPACE_LOCATION="$HOME/workspace" JAV
 mkdir -p runtime
 cp -Rf /opt/cloudbeaver/. runtime/
 cd runtime
+sed -i "s/8978/$SERVER_PORT/g" conf/cloudbeaver.conf
 exec ./run-cloudbeaver-server.sh
