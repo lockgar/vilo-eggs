@@ -10,3 +10,6 @@ USER 1000:1000
 WORKDIR /home/container
 HEALTHCHECK NONE
 ENTRYPOINT ["tini","-g","--","/opt/vilo/run"]
+USER root
+RUN cd /calcom/apps/web && mv next.config.ts next.config.ts.orig && echo "module.exports = require('./.next/required-server-files.json').config" > next.config.js && rm -rf .next/cache && ln -s /home/container/next-cache .next/cache
+USER 1000:1000
