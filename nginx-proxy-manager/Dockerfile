@@ -14,3 +14,6 @@ ENTRYPOINT ["/opt/vilo/run"]
 USER root
 RUN rm -rf /var/lib/logrotate && ln -s /home/container/data/logrotate /var/lib/logrotate && rm -rf /var/log/nginx && ln -s /home/container/data/logs /var/log/nginx && for f in ip_ranges resolvers; do ln -sf /home/container/data/$f.conf /etc/nginx/conf.d/include/$f.conf; done && nginx -V
 USER 1000:1000
+USER root
+RUN rm -rf /var/lib/nginx && ln -s /tmp/nginx /var/lib/nginx && sed -i -E '/^[[:space:]]*su[[:space:]]/d; s/ npm npm$//' /etc/logrotate.d/nginx-proxy-manager
+USER 1000:1000

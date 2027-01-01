@@ -9,7 +9,7 @@ mkdir -p "$TMPDIR"
 ready() {
   (while ! curl -fsS --max-time 3 "http://127.0.0.1:$SERVER_PORT$1" >/dev/null 2>&1; do sleep 2; done; echo "ViLo ready") &
 }
-mkdir -p data/logrotate data/logs data/nginx/custom data/custom_ssl certs /tmp/nginx
+mkdir -p /tmp/nginx/cache data/logrotate data/logs data/nginx/custom data/custom_ssl certs /tmp/nginx
 touch data/ip_ranges.conf
 awk '/^nameserver / {print "resolver " $2 ";"; exit}' /etc/resolv.conf > data/resolvers.conf
 for dir in proxy_host redirection_host stream dead_host default_host temp; do mkdir -p "data/nginx/$dir"; done
