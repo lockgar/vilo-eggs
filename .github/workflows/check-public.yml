@@ -1,0 +1,29 @@
+name: Verify public Vaultwarden
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/check-public.yml']
+  workflow_run:
+    workflows: [Vaultwarden]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  public:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Pull without registry credentials
+        run: |
+          image=$(jq -er '.docker_images | first(.[])' vaultwarden/egg-vaultwarden.json)
+          [[ "$image" == ghcr.io/lockgar/vilo-vaultwarden:* ]]
+          export DOCKER_CONFIG=$(mktemp -d)
+          docker pull "$image"
+          echo "IMAGE=$image" >> "$GITHUB_ENV"
+      - name: Test published image
+        run: bash vaultwarden/smoke.sh "$IMAGE"
