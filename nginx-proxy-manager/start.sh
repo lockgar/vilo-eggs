@@ -9,13 +9,14 @@ mkdir -p "$TMPDIR"
 ready() {
   (while ! curl -fsS --max-time 3 "http://127.0.0.1:$SERVER_PORT$1" >/dev/null 2>&1; do sleep 2; done; echo "ViLo ready") &
 }
-mkdir -p data/logs data/nginx/custom data/custom_ssl certs /tmp/nginx
+mkdir -p data/logrotate data/logs data/nginx/custom data/custom_ssl certs /tmp/nginx
 touch data/ip_ranges.conf
 awk '/^nameserver / {print "resolver " $2 ";"; exit}' /etc/resolv.conf > data/resolvers.conf
 for dir in proxy_host redirection_host stream dead_host default_host temp; do mkdir -p "data/nginx/$dir"; done
 cat > data/nginx/custom/http.conf <<CONF
 server {
  listen $SERVER_PORT;
+ set \$server "127.0.0.1";
  root /app/frontend;
  location / { try_files \$uri /index.html; }
  location /api/ { proxy_pass http://127.0.0.1:3000/; proxy_set_header Host \$host; }
