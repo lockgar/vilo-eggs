@@ -2,6 +2,23 @@ const $=s=>document.querySelector(s),grid=$('#grid'),q=$('#q'),modal=$('dialog')
 let data=[],cat='',sort=$('#sort');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const glyphs={
+'postgresql':['68afff','M4 6a8 3 0 1 0 16 0a8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0'],
+'mariadb':['ffb964','M4 6a8 3 0 1 0 16 0a8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0'],
+'valkey':['62dfb9','M3 5L12 21L21 5M8 5L12 12L16 5'],
+'dragonfly':['c298ff','M12 2L5 14H12L10 22L20 9H13L15 2'],
+'rabbitmq':['68afff','M3 4H21V10H3ZM3 14H21V20H3ZM7 7H8M7 17H8'],
+'mosquitto':['ffb964','M4 4A16 16 0 0 1 20 20M4 10A10 10 0 0 1 14 20M4 16A4 4 0 0 1 8 20'],
+'cloudbeaver':['62dfb9','M7 18A5 5 0 0 1 6 8A7 7 0 0 1 19 10A4 4 0 0 1 18 18Z'],
+'pgadmin':['c298ff','M4 6a8 3 0 1 0 16 0a8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0'],
+'forgejo':['68afff','M6 4V20M6 14Q18 14 18 5M15 5H21M3 4H9M3 20H9'],
+'loki':['ffb964','M4 5H18M4 10H15M4 15H20M4 20H11'],
+'adguard-home':['62dfb9','M12 2L21 6V12Q21 18 12 22Q3 18 3 12V6ZM8 12L11 15L16 9'],
+'technitium-dns':['c298ff','M9 3H15V9H9ZM12 9V13M5 16V13H19V16M2 16H8V21H2ZM16 16H22V21H16Z'],
+'netbox':['68afff','M3 4H21V10H3ZM3 14H21V20H3ZM7 7H8M7 17H8'],
+'librenms':['ffb964','M9 3H15V9H9ZM12 9V13M5 16V13H19V16M2 16H8V21H2ZM16 16H22V21H16Z'],
+'smokeping':['62dfb9','M2 12H7L10 4L14 20L17 12H22'],
+'traefik':['c298ff','M3 12H10L16 5H21M16 19H21L14 19L10 12M18 2L21 5L18 8M18 16L21 19L18 22'],
+'headscale':['68afff','M9 3H15V9H9ZM12 9V13M5 16V13H19V16M2 16H8V21H2ZM16 16H22V21H16Z'],
 vikunja:['62dfb9','M3 5L5 7L8 3M12 5H21M3 12L5 14L8 10M12 12H21M3 19L5 21L8 17M12 19H21'],
 'wiki-js':['68afff','M2 5L7 19L12 8L17 19L22 5'],
 n8n:['ff788a','M3 13H10L14 5H21M10 13L15 19H21M2 12H4V14H2ZM19 3H22V6H19ZM19 17H22V20H19Z'],

@@ -40,3 +40,20 @@ glpi|GLPI|Vállalat|IT-nyilvántartás és hibajegyek.
 calcom|Cal.com|Vállalat|Időpontfoglalás és naptárkezelés.
 zammad|Zammad|Vállalat|Ügyfélszolgálati jegyek és munkafolyamatok.
 baserow|Baserow|Vállalat|Vizuális adatbázis és közösen szerkeszthető táblák.
+postgresql|PostgreSQL|Adatbázisok|Relációs adatbázis UTF-8 kódolással.
+mariadb|MariaDB|Adatbázisok|SQL-kiszolgáló saját alkalmazásfiókkal.
+valkey|Valkey|Adatbázisok|Memóriabeli kulcs-érték tároló AOF naplóval.
+dragonfly|Dragonfly|Adatbázisok|Redis-kompatibilis gyorsítótár pillanatképekkel.
+rabbitmq|RabbitMQ|Infrastruktúra|AMQP üzenetsorok webes felügyelettel.
+mosquitto|Eclipse Mosquitto|Infrastruktúra|MQTT üzenetközvetítő tartós tárolással.
+cloudbeaver|CloudBeaver|Adatbázisok|Webes SQL-szerkesztő több adatforráshoz.
+pgadmin|pgAdmin 4|Adatbázisok|PostgreSQL adatbázisok webes kezelése.
+forgejo|Forgejo|Fejlesztés|Git-tárolók és hibajegyek saját szerveren.
+loki|Grafana Loki|Monitoring|Központi naplótároló Grafanához.
+adguard-home|AdGuard Home|Hálózat|DNS-szűrés webes szabálykezeléssel.
+technitium-dns|Technitium DNS|Hálózat|DNS-zónák és rekordok kezelése.
+netbox|NetBox|Infrastruktúra|IP-címek és hálózati eszközök nyilvántartása.
+librenms|LibreNMS|Monitoring|Hálózatfelügyeleti webfelület MariaDB háttérrel.
+smokeping|SmokePing|Monitoring|Válaszidők mérése és grafikonok készítése.
+traefik|Traefik|Hálózat|Fordított proxy fájlból olvasott szabályokkal.
+headscale|Headscale|Hálózat|Saját vezérlőszerver Tailscale-kliensekhez.
