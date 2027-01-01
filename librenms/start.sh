@@ -20,7 +20,7 @@ fi
 cd www
 mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache logs rrd
 touch .env
-export LIBRENMS_USER="$(php -r 'echo posix_getpwuid(posix_geteuid())["name"] ?? "";')"
+export LIBRENMS_USER="$(php -r 'echo posix_getpwuid(posix_geteuid())["name"] ?? (string)posix_geteuid();')"
 php artisan migrate --force
 (while sleep 60; do php artisan schedule:run; done) &
 cat > "$TMPDIR/router.php" <<'PHP'
