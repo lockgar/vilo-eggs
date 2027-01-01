@@ -36,7 +36,7 @@ if [ ! -e imported ]; then
  mv importing imported
 fi
 ready /status
-nominatim serve --socket "0.0.0.0:$SERVER_PORT" &
+uvicorn --factory nominatim_api.server.falcon.server:run_wsgi --host 0.0.0.0 --port "$SERVER_PORT" &
 pid=$!
 trap 'kill "$pid" || true; wait "$pid" || true; exit 0' INT TERM
 wait "$pid"
