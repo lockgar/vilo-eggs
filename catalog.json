@@ -289,5 +289,131 @@
     "variables": [],
     "format": "PTDL_v2",
     "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "code-server",
+    "name": "ViLo code-server",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/code-server",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-code-server:test-1",
+    "digest": null,
+    "variables": [
+      "PASSWORD"
+    ],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "prometheus",
+    "name": "ViLo prometheus",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/prometheus",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-prometheus:test-1",
+    "digest": null,
+    "variables": [],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "typesense",
+    "name": "ViLo typesense",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/typesense",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-typesense:test-1",
+    "digest": null,
+    "variables": [
+      "TYPESENSE_API_KEY"
+    ],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "ollama",
+    "name": "ViLo ollama",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/ollama",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-ollama:test-1",
+    "digest": null,
+    "variables": [],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "adminer",
+    "name": "ViLo adminer",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/adminer",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-adminer:test-1",
+    "digest": null,
+    "variables": [],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "navidrome",
+    "name": "ViLo navidrome",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/navidrome",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-navidrome:test-1",
+    "digest": null,
+    "variables": [],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "swagger-ui",
+    "name": "ViLo swagger-ui",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/swagger-ui",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-swagger-ui:test-1",
+    "digest": null,
+    "variables": [],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "caddy",
+    "name": "ViLo caddy",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/caddy",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-caddy:test-1",
+    "digest": null,
+    "variables": [],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "qdrant",
+    "name": "ViLo qdrant",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/qdrant",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-qdrant:test-1",
+    "digest": null,
+    "variables": [
+      "QDRANT__SERVICE__API_KEY"
+    ],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "victoriametrics",
+    "name": "ViLo victoriametrics",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/victoriametrics",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-victoriametrics:test-1",
+    "digest": null,
+    "variables": [],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
   }
 ]
