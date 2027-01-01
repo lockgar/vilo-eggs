@@ -18,5 +18,6 @@
   "stirling-pdf": "sha256:685788376f549cc3bfb61e47c3de337f8747387ff6a89f8bbf41b6ff8633b916",
   "uptime-kuma": "sha256:7c33fbc764974e544f15a5cfb1dd2e34264fe736bfdbf75a0db7fd2160b6d173",
   "vaultwarden": "sha256:cad8e845c4f74fbdbafeaef072844182f0497cef681eee350a7384df1a627d51",
-  "zabbix": "sha256:2ef150cd1f6baefecde69f8840b2b479c4a1d24501318f24c12939cdb148731b"
+  "zabbix": "sha256:2ef150cd1f6baefecde69f8840b2b479c4a1d24501318f24c12939cdb148731b",
+  "eggs-catalog": "sha256:998a6df852760d7022bd30fdb5a4a5bbbd880f2db57f1d3bed18b792094fcd57"
 }
