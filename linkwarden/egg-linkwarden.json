@@ -1,0 +1,92 @@
+{
+  "_comment": "ViLo Eggs",
+  "meta": {
+    "version": "PTDL_v2",
+    "update_url": null
+  },
+  "exported_at": "2027-01-01T00:00:00+01:00",
+  "name": "ViLo linkwarden",
+  "author": "vilo@vilotech.hu",
+  "description": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/linkwarden",
+  "features": null,
+  "docker_images": {
+    "linkwarden": "ghcr.io/lockgar/vilo-linkwarden:test-1"
+  },
+  "file_denylist": [],
+  "startup": "/opt/vilo/run",
+  "config": {
+    "files": "{}",
+    "startup": "{\"done\": \"ViLo ready\"}",
+    "logs": "{}",
+    "stop": "^C"
+  },
+  "scripts": {
+    "installation": {
+      "script": "#!/bin/sh\nset -eu\necho \"Data will be initialized on first start.\"\n",
+      "container": "alpine:3.22",
+      "entrypoint": "sh"
+    }
+  },
+  "variables": [
+    {
+      "name": "SERVICE_PASSWORD",
+      "env_variable": "SERVICE_PASSWORD",
+      "description": "Unique secret of at least 24 characters",
+      "default_value": "",
+      "user_viewable": false,
+      "user_editable": false,
+      "rules": "required|string|min:24|max:256",
+      "field_type": "text"
+    },
+    {
+      "name": "DB_HOST",
+      "env_variable": "DB_HOST",
+      "description": "Private DB_HOST",
+      "default_value": "",
+      "user_viewable": true,
+      "user_editable": false,
+      "rules": "required|string|max:128",
+      "field_type": "text"
+    },
+    {
+      "name": "DB_USER",
+      "env_variable": "DB_USER",
+      "description": "Private DB_USER",
+      "default_value": "",
+      "user_viewable": true,
+      "user_editable": false,
+      "rules": "required|string|max:128",
+      "field_type": "text"
+    },
+    {
+      "name": "DB_NAME",
+      "env_variable": "DB_NAME",
+      "description": "Private DB_NAME",
+      "default_value": "",
+      "user_viewable": true,
+      "user_editable": false,
+      "rules": "required|string|max:128",
+      "field_type": "text"
+    },
+    {
+      "name": "DB_PASSWORD",
+      "env_variable": "DB_PASSWORD",
+      "description": "Private DB_PASSWORD",
+      "default_value": "",
+      "user_viewable": false,
+      "user_editable": false,
+      "rules": "required|string|max:128",
+      "field_type": "text"
+    },
+    {
+      "name": "APP_URL",
+      "env_variable": "APP_URL",
+      "description": "Public URL without trailing slash",
+      "default_value": "",
+      "user_viewable": true,
+      "user_editable": false,
+      "rules": "required|url",
+      "field_type": "text"
+    }
+  ]
+}
