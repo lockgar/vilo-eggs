@@ -1,4 +1,4 @@
-FROM quay.io/hedgedoc/hedgedoc:1.10.3
+FROM quay.io/hedgedoc/hedgedoc:latest
 USER root
 RUN if command -v apk; then apk add --no-cache curl tini; else apt-get update && apt-get install -y --no-install-recommends curl ca-certificates tini && rm -rf /var/lib/apt/lists/*; fi
 RUN rm -rf /hedgedoc/public/uploads && ln -s /home/container/uploads /hedgedoc/public/uploads

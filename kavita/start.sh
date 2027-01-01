@@ -11,6 +11,9 @@ ready() {
 }
 ready /
 mkdir -p config library
-cd /kavita
+mkdir -p runtime
+cp -Rf /kavita/. runtime/
+cd runtime
+for f in appsettings-init.json config/appsettings.json; do if [ -e "$f" ]; then sed -i "s/5000/$SERVER_PORT/g" "$f"; fi; done
 export DOTNET_BUNDLE_EXTRACT_BASE_DIR="$TMPDIR" ASPNETCORE_URLS="http://0.0.0.0:$SERVER_PORT"
 exec ./Kavita --urls "$ASPNETCORE_URLS"
