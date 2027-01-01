@@ -7,7 +7,7 @@ cd /home/container
 export TMPDIR="$HOME/tmp"
 mkdir -p "$TMPDIR"
 ready() {
-  (while ! curl -fsS --max-time 3 "http://127.0.0.1:$SERVER_PORT$1" >/dev/null 2>&1; do sleep 2; done; echo "ViLo ready") &
+  (while ! curl -fsS --max-time 3 "http://127.0.0.1:$SERVER_PORT$1" >/dev/null 2>"$TMPDIR/probe.log"; do sleep 2; done; echo "ViLo ready") &
 }
 [ "${#SERVICE_PASSWORD}" -ge 24 ] || exit 1
 ready /login/

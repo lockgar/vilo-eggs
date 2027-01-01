@@ -1,6 +1,9 @@
 path=/login/
 args+=(-e SERVICE_PASSWORD="$(openssl rand -hex 32)")
 pw=$(openssl rand -hex 18)
+for image in postgres:16 redis:7-alpine; do
+  docker pull "$image" || { sleep 5; docker pull "$image"; } || { sleep 10; docker pull "$image"; }
+done
 docker network create testnet
 docker run -d --name db --network testnet -e POSTGRES_DB=app -e POSTGRES_USER=app -e POSTGRES_PASSWORD="$pw" postgres:16
 docker run -d --name cache --network testnet redis:7-alpine redis-server --requirepass "$pw"
