@@ -1,0 +1,27 @@
+name: nginx-proxy-manager
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['nginx-proxy-manager/**', '.github/workflows/nginx-proxy-manager.yml']
+permissions:
+  contents: read
+  packages: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      IMAGE: ghcr.io/lockgar/vilo-nginx-proxy-manager:test-1
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: docker build --pull -t "$IMAGE" nginx-proxy-manager
+      - run: bash ci/test.sh nginx-proxy-manager
+      - if: github.ref == 'refs/heads/main'
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "$IMAGE"
