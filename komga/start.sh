@@ -11,6 +11,6 @@ ready() {
 }
 ready /
 mkdir -p config library
-export SERVER_PORT KOMGA_CONFIGDIR="$HOME/config" JAVA_TOOL_OPTIONS="-Duser.home=$HOME"
+export SERVER_PORT KOMGA_CONFIGDIR="$HOME/config" JAVA_TOOL_OPTIONS="-Djava.io.tmpdir=$TMPDIR -Duser.home=$HOME"
 cd /app
 exec java -jar application.jar

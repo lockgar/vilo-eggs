@@ -1,4 +1,4 @@
-FROM node:22-bookworm AS src
+FROM node:24-bookworm AS src
 WORKDIR /src
 RUN git clone --depth 1 https://github.com/AykutSarac/jsoncrack.com.git . && npm install -g pnpm@10.20.0 && pnpm install --frozen-lockfile
 ENV NEXT_TELEMETRY_DISABLED=1 NODE_OPTIONS=--max-old-space-size=5120
