@@ -1,0 +1,27 @@
+name: paperless-ngx
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['paperless-ngx/**', '.github/workflows/paperless-ngx.yml']
+permissions:
+  contents: read
+  packages: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      IMAGE: ghcr.io/lockgar/vilo-paperless-ngx:test-1
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: docker build --pull -t "$IMAGE" paperless-ngx
+      - run: bash ci/test.sh paperless-ngx
+      - if: github.ref == 'refs/heads/main'
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "$IMAGE" || (sleep 12 && docker push "$IMAGE")
