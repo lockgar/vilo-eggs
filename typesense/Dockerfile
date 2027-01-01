@@ -1,4 +1,4 @@
-FROM typesense/typesense:latest
+FROM typesense/typesense:30.2
 USER root
 RUN if command -v apk; then apk add --no-cache curl tini; else apt-get update && apt-get install -y --no-install-recommends curl ca-certificates tini && rm -rf /var/lib/apt/lists/*; fi
 
