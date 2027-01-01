@@ -12,5 +12,7 @@ ready() {
 ready /
 mkdir -p workspace
 export CB_SERVER_PORT="$SERVER_PORT" CB_WORKSPACE_LOCATION="$HOME/workspace" JAVA_TOOL_OPTIONS="-Duser.home=$HOME"
-cd /opt/cloudbeaver
-exec ./run-server.sh
+mkdir -p runtime
+cp -Rf /opt/cloudbeaver/. runtime/
+cd runtime
+exec ./run-cloudbeaver-server.sh
