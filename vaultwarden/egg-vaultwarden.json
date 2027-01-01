@@ -1,0 +1,132 @@
+{
+    "_comment": "ViLo Eggs",
+    "meta": {
+        "version": "PTDL_v2",
+        "update_url": null
+    },
+    "exported_at": "2027-01-01T00:00:00+01:00",
+    "name": "ViLo Vaultwarden",
+    "author": "20364728+lockgar@users.noreply.github.com",
+    "description": "Experimental Vaultwarden for Wings. Requires HTTPS reverse proxy. See repository README.",
+    "features": null,
+    "docker_images": {
+        "Vaultwarden 1.38.0": "ghcr.io/lockgar/vilo-vaultwarden:1.38.0-vilo.1"
+    },
+    "file_denylist": [],
+    "startup": "/usr/local/bin/vilo-start",
+    "config": {
+        "files": "{}",
+        "startup": "{\"done\": \"Rocket has launched\"}",
+        "logs": "{}",
+        "stop": "^C"
+    },
+    "scripts": {
+        "installation": {
+            "script": "#!/bin/sh\nset -eu\necho \"Data will be initialized on first start.\"\n",
+            "container": "alpine:3.22",
+            "entrypoint": "sh"
+        }
+    },
+    "variables": [
+        {
+            "name": "DOMAIN",
+            "description": "Public HTTPS origin without trailing slash.",
+            "env_variable": "DOMAIN",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string|starts_with:https://|max:255",
+            "field_type": "text"
+        },
+        {
+            "name": "SIGNUPS_ALLOWED",
+            "description": "Allow public registration only during restricted setup.",
+            "env_variable": "SIGNUPS_ALLOWED",
+            "default_value": "false",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|in:true,false",
+            "field_type": "text"
+        },
+        {
+            "name": "DATABASE_URL",
+            "description": "Blank for SQLite. Optional mysql://user:password@host:3306/db",
+            "env_variable": "DATABASE_URL",
+            "default_value": "",
+            "user_viewable": false,
+            "user_editable": false,
+            "rules": "nullable|string|max:2048",
+            "field_type": "text"
+        },
+        {
+            "name": "ADMIN_TOKEN",
+            "description": "Optional Argon2id PHC hash. Leave empty to disable admin.",
+            "env_variable": "ADMIN_TOKEN",
+            "default_value": "",
+            "user_viewable": false,
+            "user_editable": false,
+            "rules": "nullable|string|max:2048",
+            "field_type": "text"
+        },
+        {
+            "name": "SMTP_HOST",
+            "description": "Leave empty to disable SMTP.",
+            "env_variable": "SMTP_HOST",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string|max:2048",
+            "field_type": "text"
+        },
+        {
+            "name": "SMTP_FROM",
+            "description": "Sender address.",
+            "env_variable": "SMTP_FROM",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|email|max:254",
+            "field_type": "text"
+        },
+        {
+            "name": "SMTP_PORT",
+            "description": "SMTP port.",
+            "env_variable": "SMTP_PORT",
+            "default_value": "587",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|integer|between:1,65535",
+            "field_type": "text"
+        },
+        {
+            "name": "SMTP_SECURITY",
+            "description": "Encrypted SMTP transport.",
+            "env_variable": "SMTP_SECURITY",
+            "default_value": "starttls",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|in:starttls,force_tls",
+            "field_type": "text"
+        },
+        {
+            "name": "SMTP_USERNAME",
+            "description": "SMTP account.",
+            "env_variable": "SMTP_USERNAME",
+            "default_value": "",
+            "user_viewable": false,
+            "user_editable": false,
+            "rules": "nullable|string|max:2048",
+            "field_type": "text"
+        },
+        {
+            "name": "SMTP_PASSWORD",
+            "description": "SMTP credential.",
+            "env_variable": "SMTP_PASSWORD",
+            "default_value": "",
+            "user_viewable": false,
+            "user_editable": false,
+            "rules": "nullable|string|max:2048",
+            "field_type": "text"
+        }
+    ]
+}
