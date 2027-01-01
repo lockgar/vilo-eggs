@@ -1,0 +1,31 @@
+{
+  "_comment": "ViLo Eggs",
+  "meta": {
+    "version": "PTDL_v2",
+    "update_url": null
+  },
+  "exported_at": "2027-01-01T00:00:00+01:00",
+  "name": "ViLo loki",
+  "author": "vilo@vilotech.hu",
+  "description": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/loki",
+  "features": null,
+  "docker_images": {
+    "loki": "ghcr.io/lockgar/vilo-loki:test-1"
+  },
+  "file_denylist": [],
+  "startup": "/opt/vilo/run",
+  "config": {
+    "files": "{}",
+    "startup": "{\"done\": \"ViLo ready\"}",
+    "logs": "{}",
+    "stop": "^C"
+  },
+  "scripts": {
+    "installation": {
+      "script": "#!/bin/sh\nset -eu\necho \"Data will be initialized on first start.\"\n",
+      "container": "alpine:3.22",
+      "entrypoint": "sh"
+    }
+  },
+  "variables": []
+}
