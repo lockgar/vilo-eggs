@@ -600,6 +600,47 @@
     "startup": "/opt/vilo/run"
   },
   {
+    "id": "mosquitto",
+    "name": "ViLo mosquitto",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/mosquitto",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-mosquitto:test-1",
+    "digest": null,
+    "variables": [
+      "SERVICE_PASSWORD"
+    ],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "pgadmin",
+    "name": "ViLo pgadmin",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/pgadmin",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-pgadmin:test-1",
+    "digest": null,
+    "variables": [
+      "SERVICE_PASSWORD",
+      "ADMIN_EMAIL"
+    ],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "forgejo",
+    "name": "ViLo forgejo",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/forgejo",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-forgejo:test-1",
+    "digest": null,
+    "variables": [],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
     "id": "postgresql",
     "name": "ViLo postgresql",
     "cat": "Egyéb",
@@ -610,6 +651,18 @@
     "variables": [
       "SERVICE_PASSWORD"
     ],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "traefik",
+    "name": "ViLo traefik",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/traefik",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-traefik:test-1",
+    "digest": null,
+    "variables": [],
     "format": "PTDL_v2",
     "startup": "/opt/vilo/run"
   },
@@ -634,6 +687,58 @@
     "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/dragonfly",
     "guide": "",
     "image": "ghcr.io/lockgar/vilo-dragonfly:test-1",
+    "digest": null,
+    "variables": [
+      "SERVICE_PASSWORD"
+    ],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "adguard-home",
+    "name": "ViLo adguard-home",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/adguard-home",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-adguard-home:test-1",
+    "digest": null,
+    "variables": [],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "rabbitmq",
+    "name": "ViLo rabbitmq",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/rabbitmq",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-rabbitmq:test-1",
+    "digest": null,
+    "variables": [
+      "SERVICE_PASSWORD"
+    ],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "cloudbeaver",
+    "name": "ViLo cloudbeaver",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/cloudbeaver",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-cloudbeaver:test-1",
+    "digest": null,
+    "variables": [],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "technitium-dns",
+    "name": "ViLo technitium-dns",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/technitium-dns",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-technitium-dns:test-1",
     "digest": null,
     "variables": [
       "SERVICE_PASSWORD"
