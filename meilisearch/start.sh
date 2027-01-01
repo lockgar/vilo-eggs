@@ -12,4 +12,4 @@ ready() {
 : "${MEILI_MASTER_KEY:?Set MEILI_MASTER_KEY}"
 export MEILI_ENV=production MEILI_HTTP_ADDR="0.0.0.0:$SERVER_PORT" MEILI_DB_PATH="$HOME/data.ms" MEILI_NO_ANALYTICS=true
 ready /health
-exec /bin/meilisearch
+exec tini -- /bin/meilisearch

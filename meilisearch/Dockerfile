@@ -8,4 +8,5 @@ ENV HOME=/home/container
 WORKDIR /home/container
 USER 1000:1000
 HEALTHCHECK NONE
+STOPSIGNAL SIGINT
 ENTRYPOINT ["/opt/vilo/run"]
