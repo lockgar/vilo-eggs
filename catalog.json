@@ -417,15 +417,15 @@
     "startup": "/opt/vilo/run"
   },
   {
-    "id": "paperless-ngx",
-    "name": "ViLo paperless-ngx",
+    "id": "zammad",
+    "name": "ViLo zammad",
     "cat": "Egyéb",
-    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/paperless-ngx",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/zammad",
     "guide": "",
-    "image": "ghcr.io/lockgar/vilo-paperless-ngx:test-1",
+    "image": "ghcr.io/lockgar/vilo-zammad:test-1",
     "digest": null,
     "variables": [
-      "APP_URL",
+      "DATABASE_URL",
       "REDIS_URL"
     ],
     "format": "PTDL_v2",
@@ -438,20 +438,6 @@
     "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/n8n",
     "guide": "",
     "image": "ghcr.io/lockgar/vilo-n8n:test-1",
-    "digest": null,
-    "variables": [
-      "APP_URL"
-    ],
-    "format": "PTDL_v2",
-    "startup": "/opt/vilo/run"
-  },
-  {
-    "id": "vikunja",
-    "name": "ViLo vikunja",
-    "cat": "Egyéb",
-    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/vikunja",
-    "guide": "",
-    "image": "ghcr.io/lockgar/vilo-vikunja:test-1",
     "digest": null,
     "variables": [
       "APP_URL"
@@ -475,6 +461,38 @@
     "startup": "/opt/vilo/run"
   },
   {
+    "id": "glpi",
+    "name": "ViLo glpi",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/glpi",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-glpi:test-1",
+    "digest": null,
+    "variables": [
+      "DB_HOST",
+      "DB_DATABASE",
+      "DB_USERNAME",
+      "DB_PASSWORD"
+    ],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "paperless-ngx",
+    "name": "ViLo paperless-ngx",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/paperless-ngx",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-paperless-ngx:test-1",
+    "digest": null,
+    "variables": [
+      "APP_URL",
+      "REDIS_URL"
+    ],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
     "id": "wiki-js",
     "name": "ViLo wiki-js",
     "cat": "Egyéb",
@@ -483,6 +501,87 @@
     "image": "ghcr.io/lockgar/vilo-wiki-js:test-1",
     "digest": null,
     "variables": [],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "vikunja",
+    "name": "ViLo vikunja",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/vikunja",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-vikunja:test-1",
+    "digest": null,
+    "variables": [
+      "APP_URL"
+    ],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "invoice-ninja",
+    "name": "ViLo invoice-ninja",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/invoice-ninja",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-invoice-ninja:test-1",
+    "digest": null,
+    "variables": [
+      "APP_URL",
+      "DB_HOST",
+      "DB_DATABASE",
+      "DB_USERNAME",
+      "DB_PASSWORD"
+    ],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "baserow",
+    "name": "ViLo baserow",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/baserow",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-baserow:test-1",
+    "digest": null,
+    "variables": [
+      "APP_URL",
+      "DATABASE_URL",
+      "REDIS_URL"
+    ],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "snipe-it",
+    "name": "ViLo snipe-it",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/snipe-it",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-snipe-it:test-1",
+    "digest": null,
+    "variables": [
+      "APP_URL",
+      "DB_HOST",
+      "DB_DATABASE",
+      "DB_USERNAME",
+      "DB_PASSWORD"
+    ],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "calcom",
+    "name": "ViLo calcom",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/calcom",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-calcom:test-1",
+    "digest": null,
+    "variables": [
+      "APP_URL",
+      "DATABASE_URL"
+    ],
     "format": "PTDL_v2",
     "startup": "/opt/vilo/run"
   }
