@@ -1,0 +1,1 @@
+path=/openapi.json
