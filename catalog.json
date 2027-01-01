@@ -584,5 +584,61 @@
     ],
     "format": "PTDL_v2",
     "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "mariadb",
+    "name": "ViLo mariadb",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/mariadb",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-mariadb:test-1",
+    "digest": null,
+    "variables": [
+      "SERVICE_PASSWORD"
+    ],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "postgresql",
+    "name": "ViLo postgresql",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/postgresql",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-postgresql:test-1",
+    "digest": null,
+    "variables": [
+      "SERVICE_PASSWORD"
+    ],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "valkey",
+    "name": "ViLo valkey",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/valkey",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-valkey:test-1",
+    "digest": null,
+    "variables": [
+      "SERVICE_PASSWORD"
+    ],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "dragonfly",
+    "name": "ViLo dragonfly",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/dragonfly",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-dragonfly:test-1",
+    "digest": null,
+    "variables": [
+      "SERVICE_PASSWORD"
+    ],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
   }
 ]
