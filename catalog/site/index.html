@@ -1,0 +1,11 @@
+<!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ViLo Eggs · Pterodactyl alkalmazáskatalógus</title>
+<link rel="stylesheet" href="style.css">
+<header><nav><a class="brand" href="./"><svg viewBox="0 0 34 40" width="30"><path fill="#6ff6cb" d="M17 1C9 1 1 18 1 25a16 14 0 0 0 32 0C33 18 25 1 17 1"/><path d="m9 20 8 10 9-16" fill="none" stroke="#092327" stroke-width="4"/></svg>ViLo <b>Eggs</b></a><button id="help">Telepítés</button><a class="git" href="https://github.com/lockgar/vilo-eggs">GitHub ↗</a></nav></header>
+<main><section><canvas id="art" width="1000" height="520" aria-hidden="true"></canvas>
+<small>PTERODACTYL &nbsp; / &nbsp; VILO EGGS</small><h1>Alkalmazáskatalógus<span>.</span></h1>
+<p>Keress alkalmazást, töltsd le az Egget, és importáld a saját paneledbe.</p>
+<label><svg width="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="q" placeholder="Keresés név, funkció vagy kategória alapján…" aria-label="Alkalmazások keresése" type="search"><kbd>/</kbd></label></section>
+<div id="cats"></div><div class="bar"><h2 id="count" aria-live="polite"></h2><select id="sort" aria-label="Rendezés"><option value="">Ajánlott sorrend</option><option value="az">Név szerint A–Z</option><option value="za">Név szerint Z–A</option></select></div>
+<div id="grid"></div><footer id="status">Katalógus betöltése…</footer></main>
+<dialog id="modal"><button id="close" aria-label="Bezárás">×</button><article></article></dialog>
+<script src="app.js"></script></html>
