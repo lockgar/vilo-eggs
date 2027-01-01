@@ -277,5 +277,17 @@
     ],
     "format": "PTDL_v2",
     "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "eggs-catalog",
+    "name": "ViLo Eggs",
+    "cat": "Eszközök",
+    "desc": "A teljes alkalmazáskatalógus saját Pterodactyl szerveren, automatikus GitHub-szinkronnal.",
+    "guide": "Importáld az egg-eggs-catalog.json fájlt az Admin → Nests → Import Egg menüben. Hozz létre egy szervert 1024 feletti szabad HTTP-porttal. Jelöld be a Skip Egg Install Script opciót. Az indítóparancs és az image maradhat az alapértéken. Nem kell adatbázis, token vagy kézi fájlfeltöltés.\n\nAz eggs.vilo.hu DNS-rekordja a saját HTTPS proxydra mutasson. A proxy célja a Wings node elérhető címe és a kiosztott HTTP-port. Azonos gépen is ellenőrizd a proxy hálózatából, hogy a cél elérhető. A korábbi külső tárhely CNAME és TXT rekordjaira ehhez nincs szükség.\n\nA böngésző betöltéskor és ötpercenként frissít GitHubról. Tartalékként az image tartalmazza a buildkori katalógust. Felületi változáskor indítsd újra a szervert friss image-dzsel. A letöltésekhez GitHub-elérés kell.",
+    "image": "ghcr.io/lockgar/vilo-eggs-catalog:1",
+    "digest": null,
+    "variables": [],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
   }
 ]
