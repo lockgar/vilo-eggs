@@ -1,0 +1,42 @@
+{
+  "_comment": "ViLo Eggs",
+  "meta": {
+    "version": "PTDL_v2",
+    "update_url": null
+  },
+  "exported_at": "2027-01-01T00:00:00+01:00",
+  "name": "ViLo grafana",
+  "author": "20364728+lockgar@users.noreply.github.com",
+  "description": "Experimental. Read https://github.com/lockgar/vilo-eggs/tree/main/grafana",
+  "features": null,
+  "docker_images": {
+    "grafana": "ghcr.io/lockgar/vilo-grafana:test-1"
+  },
+  "file_denylist": [],
+  "startup": "/opt/vilo/run",
+  "config": {
+    "files": "{}",
+    "startup": "{\"done\": \"ViLo ready\"}",
+    "logs": "{}",
+    "stop": "^C"
+  },
+  "scripts": {
+    "installation": {
+      "script": "#!/bin/sh\nset -eu\necho \"Data will be initialized on first start.\"\n",
+      "container": "alpine:3.22",
+      "entrypoint": "sh"
+    }
+  },
+  "variables": [
+    {
+      "name": "GRAFANA_PASSWORD",
+      "env_variable": "GRAFANA_PASSWORD",
+      "description": "Initial administrator password, minimum 16 characters",
+      "default_value": "",
+      "user_viewable": false,
+      "user_editable": false,
+      "rules": "nullable|string|max:1024",
+      "field_type": "text"
+    }
+  ]
+}
