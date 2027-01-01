@@ -1,0 +1,20 @@
+uptime-kuma|Uptime Kuma|Monitoring|Weboldalak és szolgáltatások elérhetősége, válaszidők és kiesési értesítések.
+grafana|Grafana|Monitoring|Interaktív irányítópultok metrikák és naplók megjelenítéséhez.
+vaultwarden|Vaultwarden|Biztonság|Saját jelszótároló Bitwarden-kompatibilis kliensekhez.
+gitea|Gitea|Fejlesztés|Git-tárolók, hibajegyek és kódellenőrzés egy helyen.
+nextcloud|Nextcloud|Fájlkezelés|Saját felhőtárhely fájlmegosztáshoz és közös munkához.
+stirling-pdf|Stirling PDF|Eszközök|PDF-fájlok egyesítése, darabolása és konvertálása böngészőből.
+beszel|Beszel|Monitoring|Központi felület a szerverek és konténerek erőforrásainak követéséhez.
+bookstack|BookStack|Eszközök|Belső tudásbázis könyvekbe és fejezetekbe rendezett útmutatókkal.
+cacti|Cacti|Monitoring|Hálózati forgalom és eszközök követése SNMP-alapú grafikonokon.
+filebrowser|File Browser|Fájlkezelés|Fájlok feltöltése, kezelése és megosztása webes felületről.
+it-tools|IT-Tools|Fejlesztés|Böngészős fejlesztői eszközök, formázók és konverterek.
+meilisearch|Meilisearch|Fejlesztés|Gyors, elgépeléseket is kezelő keresőmotor alkalmazásokhoz.
+nginx-proxy-manager|Nginx Proxy Manager|Hálózat|Reverse proxy beállítások kezelése grafikus felületen.
+nominatim|Nominatim|Térképek|Címek és koordináták közötti átváltás OpenStreetMap-adatokkal.
+ntfy|ntfy|Eszközök|Push értesítések küldése egyszerű HTTP-kérésekkel.
+osrm|OSRM|Térképek|Autós útvonalak, menetidők és távolságok számítása.
+pairdrop|PairDrop|Fájlkezelés|Közvetlen fájlátvitel eszközök között böngészőből.
+rustdesk-server|RustDesk Server|Hálózat|Saját azonosító- és közvetítőszerver távoli asztali kapcsolatokhoz.
+speedtest-tracker|Speedtest Tracker|Hálózat|Internetkapcsolatok sebességmérése és eredményeik követése.
+zabbix|Zabbix|Monitoring|Szerverek, hálózatok és alkalmazások felügyelete riasztásokkal.

@@ -1,0 +1,32 @@
+name: Sync ViLo catalog
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['*/egg-*.json','*/README.md','tested-images.json','catalog/**','.github/workflows/sync-eggs.yml']
+permissions:
+  contents: write
+concurrency: catalog-data
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - run: |
+          python3 catalog/build.py
+          mv catalog.json "$RUNNER_TEMP/catalog.json"
+          git config user.name github-actions[bot]
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git ls-remote --exit-code origin refs/heads/catalog-data; then
+            git fetch origin catalog-data
+            git switch -c catalog-data FETCH_HEAD
+          else
+            git switch --orphan catalog-data
+          fi
+          cp "$RUNNER_TEMP/catalog.json" .
+          python3 -m json.tool catalog.json >/dev/null
+          git add catalog.json
+          git diff --cached --quiet || git commit -m 'Sync Egg metadata'
+          git push origin HEAD:catalog-data
