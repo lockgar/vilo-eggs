@@ -1,0 +1,281 @@
+[
+  {
+    "id": "uptime-kuma",
+    "name": "Uptime Kuma",
+    "cat": "Monitoring",
+    "desc": "Weboldalak és szolgáltatások elérhetősége, válaszidők és kiesési értesítések.",
+    "guide": "Kísérleti linux/amd64 változat. Ellenőrizd a CI eredményt és az image letöltését. Admin → Nests → Import Egg. Külön tesztszerveren válassz 1024 feletti portot és a Skip Egg Install Script opciót. Az első indítás előtt korlátozd az elérést. Használj HTTPS proxyt, cseréld le az alapjelszavakat.\n\nAz első adminfiókot zárt hálózaton hozd létre. HTTP és TCP monitorokkal kezdd. A ping és Docker socket nincs tesztelve.",
+    "image": "ghcr.io/lockgar/vilo-uptime-kuma:test-1",
+    "digest": "sha256:7c33fbc764974e544f15a5cfb1dd2e34264fe736bfdbf75a0db7fd2160b6d173",
+    "variables": [],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "grafana",
+    "name": "Grafana",
+    "cat": "Monitoring",
+    "desc": "Interaktív irányítópultok metrikák és naplók megjelenítéséhez.",
+    "guide": "Kísérleti linux/amd64 változat. Ellenőrizd a CI eredményt és az image letöltését. Admin → Nests → Import Egg. Külön tesztszerveren válassz 1024 feletti portot és a Skip Egg Install Script opciót. Az első indítás előtt korlátozd az elérést. Használj HTTPS proxyt, cseréld le az alapjelszavakat.\n\nA GRAFANA_PASSWORD legalább 16 karakter legyen. Az admin első jelszava. A meglévő fiókét a felületen változtasd meg.",
+    "image": "ghcr.io/lockgar/vilo-grafana:test-1",
+    "digest": "sha256:32245f36b4f9d3b0ad137cda8fc3718cf71309b83d3c22224a7b946cf6061f32",
+    "variables": [
+      "GRAFANA_PASSWORD"
+    ],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "vaultwarden",
+    "name": "Vaultwarden",
+    "cat": "Biztonság",
+    "desc": "Saját jelszótároló Bitwarden-kompatibilis kliensekhez.",
+    "guide": "1. Ellenőrizd a sikeres Actions futást és a GHCR hozzáférést a Wings gépről az alábbi paranccsal. A privát csomaghoz állíts be olvasási jogosultságot a Wings registry beállításaiban. A csomag láthatósága külön szabályozható.\n2. Admin → Nests → Import Egg. Hozz létre egy tesztszervert 1024 feletti porttal. Jelöld be a Skip Egg Install Script opciót, az indítás magától létrehozza az adatkönyvtárat. A startup parancs rögzített.\n3. DOMAIN legyen például https://vault.example.org záró perjel nélkül. A HTTPS proxy továbbítsa a Host, X-Forwarded-Proto és WebSocket fejléceket, írja felül az X-Real-IP értékét. Az alkalmazás HTTP portját csak a proxy érhesse el. Kizárólag megbízható adminok férjenek hozzá a panelhez, fájlokhoz és mentésekhez.\n4. Az első fiókhoz korlátozd a proxyt a saját IP-dre, majd SIGNUPS_ALLOWED=true mellett indítsd újra a szervert. Regisztráció után állítsd vissza false-ra, indítsd újra, és ellenőrizd a regisztráció tiltását a korlátozás feloldása előtt.\n5. Alapból SQLite. Külső MySQL/MariaDB esetén már az első indítás előtt adj meg DATABASE_URL értéket, URL-kódolt jelszóval, titkosított vagy elkülönített kapcsolaton. Az adatbázisváltás külön migráció. SMTP-hez állíts be szervert, feladót és hitelesítést. Az adminfelülethez csak Argon2id hash használható. A data/config.json felülírhatja a panel értékeit. A rejtett változókat a szerver üzemeltetője elérheti.\n6. Frissítés előtt állítsd le a szervert, mentsd titkosítva a teljes data könyvtárat, a panelbeállításokat és a külső adatbázist is. Jegyezd fel az image digestjét. Visszaállításkor az eredeti image és az azonos időpontból származó mentések együtt kellenek. Elkülönített Wings példányon ellenőrizd a belépést, tesztbejegyzést, csatolmányt, újraindítást, leállást, memóriaigényt és visszaállítást.",
+    "image": "ghcr.io/lockgar/vilo-vaultwarden:1.38.0-vilo.1",
+    "digest": "sha256:cad8e845c4f74fbdbafeaef072844182f0497cef681eee350a7384df1a627d51",
+    "variables": [
+      "DOMAIN",
+      "SIGNUPS_ALLOWED",
+      "DATABASE_URL",
+      "ADMIN_TOKEN",
+      "SMTP_HOST",
+      "SMTP_FROM",
+      "SMTP_PORT",
+      "SMTP_SECURITY",
+      "SMTP_USERNAME",
+      "SMTP_PASSWORD"
+    ],
+    "format": "PTDL_v2",
+    "startup": "/usr/local/bin/vilo-start"
+  },
+  {
+    "id": "gitea",
+    "name": "Gitea",
+    "cat": "Fejlesztés",
+    "desc": "Git-tárolók, hibajegyek és kódellenőrzés egy helyen.",
+    "guide": "Kísérleti linux/amd64 változat. Ellenőrizd a CI eredményt és az image letöltését. Admin → Nests → Import Egg. Külön tesztszerveren válassz 1024 feletti portot és a Skip Egg Install Script opciót. Az első indítás előtt korlátozd az elérést. Használj HTTPS proxyt, cseréld le az alapjelszavakat.\n\nA telepítőben állítsd be a külső HTTPS címet, SQLite-ot és a /home/container/repositories útvonalat. Csak HTTP Git, SSH nélkül.",
+    "image": "ghcr.io/lockgar/vilo-gitea:test-1",
+    "digest": "sha256:e84887e3458913686f38974bc4ceb8994b948d4c8d6acf74086ebe942e469de6",
+    "variables": [],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "nextcloud",
+    "name": "Nextcloud",
+    "cat": "Fájlkezelés",
+    "desc": "Saját felhőtárhely fájlmegosztáshoz és közös munkához.",
+    "guide": "Kísérleti linux/amd64 változat. Ellenőrizd a CI eredményt és az image letöltését. Admin → Nests → Import Egg. Külön tesztszerveren válassz 1024 feletti portot és a Skip Egg Install Script opciót. Az első indítás előtt korlátozd az elérést. Használj HTTPS proxyt, cseréld le az alapjelszavakat.\n\nA webes telepítéskor az adatokat a /home/container/files mappába tedd, azt is mentsd. A verzióváltás kézi. A cron nincs beállítva.",
+    "image": "ghcr.io/lockgar/vilo-nextcloud:test-1",
+    "digest": "sha256:e56af74eeb5bccb9bd22d8ab26eb410dda25cbec7fc36a2a3ba8f84bb4dea3a7",
+    "variables": [],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "stirling-pdf",
+    "name": "Stirling PDF",
+    "cat": "Eszközök",
+    "desc": "PDF-fájlok egyesítése, darabolása és konvertálása böngészőből.",
+    "guide": "Kísérleti amd64 verzió. Admin → Nests → Import Egg. Külön tesztszerveren válassz 1024 feletti portot és a Skip Egg Install Script opciót. Első indítás előtt védd a felületet, és csak HTTPS mögött tedd elérhetővé. Frissítés előtt leállított állapotban mentsd a teljes /home/container könyvtárat és az esetleges külső adatbázist. Visszaállításkor használd a mentéshez tartozó image-et. A Wings-teszt még hátravan.\n\nCsak izolált teszthálózaton, mintafájlokkal próbáld. A konverziós segédprogramok külön tesztelendők.",
+    "image": "ghcr.io/lockgar/vilo-stirling-pdf:test-1",
+    "digest": "sha256:685788376f549cc3bfb61e47c3de337f8747387ff6a89f8bbf41b6ff8633b916",
+    "variables": [],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "beszel",
+    "name": "Beszel",
+    "cat": "Monitoring",
+    "desc": "Központi felület a szerverek és konténerek erőforrásainak követéséhez.",
+    "guide": "Kísérleti amd64 verzió. Admin → Nests → Import Egg. Külön tesztszerveren válassz 1024 feletti portot és a Skip Egg Install Script opciót. Első indítás előtt védd a felületet, és csak HTTPS mögött tedd elérhetővé. Frissítés előtt leállított állapotban mentsd a teljes /home/container könyvtárat és az esetleges külső adatbázist. Visszaállításkor használd a mentéshez tartozó image-et. A Wings-teszt még hátravan.\n\nCsak a Hub. Az első admint privát hálózaton hozd létre. Az ügynök külön telepítendő. Mentsd a beszel_data könyvtárat.",
+    "image": "ghcr.io/lockgar/vilo-beszel:test-1",
+    "digest": "sha256:0325aa5085030e6599064b134c46e4d585db3e5b98f6c14bf3e3cc65a7829d67",
+    "variables": [],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "bookstack",
+    "name": "BookStack",
+    "cat": "Eszközök",
+    "desc": "Belső tudásbázis könyvekbe és fejezetekbe rendezett útmutatókkal.",
+    "guide": "Kísérleti amd64 verzió. Admin → Nests → Import Egg. Külön tesztszerveren válassz 1024 feletti portot és a Skip Egg Install Script opciót. Első indítás előtt védd a felületet, és csak HTTPS mögött tedd elérhetővé. Frissítés előtt leállított állapotban mentsd a teljes /home/container könyvtárat és az esetleges külső adatbázist. Visszaállításkor használd a mentéshez tartozó image-et. A Wings-teszt még hátravan.\n\nAPP_URL és üres külső MariaDB szükséges. Az első indítás migrál. Cseréld le a kezdeti adminjelszót. Mentsd az adatbázist, a key fájlt és a www könyvtárat együtt.",
+    "image": "ghcr.io/lockgar/vilo-bookstack:test-1",
+    "digest": "sha256:e56c7e3d736c0efd1ffca3ccec5f1397c94ee0c0d6e0ce7c70a7887ac1d4441b",
+    "variables": [
+      "APP_URL",
+      "DB_HOST",
+      "DB_DATABASE",
+      "DB_USERNAME",
+      "DB_PASSWORD"
+    ],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "cacti",
+    "name": "Cacti",
+    "cat": "Monitoring",
+    "desc": "Hálózati forgalom és eszközök követése SNMP-alapú grafikonokon.",
+    "guide": "Kísérleti linux/amd64 változat. Ellenőrizd a CI eredményt és az image letöltését. Admin → Nests → Import Egg. Külön tesztszerveren válassz 1024 feletti portot és a Skip Egg Install Script opciót. Az első indítás előtt korlátozd az elérést. Használj HTTPS proxyt, cseréld le az alapjelszavakat.\n\nKülön üres MariaDB adatbázisba importáld a /opt/cacti/cacti.sql fájlt. Töltsd ki a DB mezőket, majd futtasd a webes telepítőt. A poller ötpercenként indul.",
+    "image": "ghcr.io/lockgar/vilo-cacti:test-1",
+    "digest": "sha256:8298df579328027fa792c2eb16fe81d6c26e290dbf6fc70cdf52dd2ae84e7c89",
+    "variables": [
+      "DB_HOST",
+      "DB_NAME",
+      "DB_USER",
+      "DB_PASSWORD"
+    ],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "filebrowser",
+    "name": "File Browser",
+    "cat": "Fájlkezelés",
+    "desc": "Fájlok feltöltése, kezelése és megosztása webes felületről.",
+    "guide": "Kísérleti amd64 verzió. Admin → Nests → Import Egg. Külön tesztszerveren válassz 1024 feletti portot és a Skip Egg Install Script opciót. Első indítás előtt védd a felületet, és csak HTTPS mögött tedd elérhetővé. Frissítés előtt leállított állapotban mentsd a teljes /home/container könyvtárat és az esetleges külső adatbázist. Visszaállításkor használd a mentéshez tartozó image-et. A Wings-teszt még hátravan.\n\nA files könyvtárat kezeli. Korlátozd a konzol elérését az első indítás előtt, és azonnal cseréld a kezdeti jelszót. Mentsd a filebrowser.db fájlt is.",
+    "image": "ghcr.io/lockgar/vilo-filebrowser:test-1",
+    "digest": "sha256:8b58d529d1667e897abf9fc0afcc5e036fd5f1ac157af586b3c41c9b1cd93bdb",
+    "variables": [],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "it-tools",
+    "name": "IT-Tools",
+    "cat": "Fejlesztés",
+    "desc": "Böngészős fejlesztői eszközök, formázók és konverterek.",
+    "guide": "Kísérleti amd64 verzió. Admin → Nests → Import Egg. Külön tesztszerveren válassz 1024 feletti portot és a Skip Egg Install Script opciót. Első indítás előtt védd a felületet, és csak HTTPS mögött tedd elérhetővé. Frissítés előtt leállított állapotban mentsd a teljes /home/container könyvtárat és az esetleges külső adatbázist. Visszaállításkor használd a mentéshez tartozó image-et. A Wings-teszt még hátravan.\n\nStatikus segédeszközök. A böngészőből ellenőrizd a mélylinkek újratöltését.",
+    "image": "ghcr.io/lockgar/vilo-it-tools:test-1",
+    "digest": "sha256:3fcc32ccba396fed7c36a3f0be7a8da6f4d2b8df8344315566b71a88af21ba5f",
+    "variables": [],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "meilisearch",
+    "name": "Meilisearch",
+    "cat": "Fejlesztés",
+    "desc": "Gyors, elgépeléseket is kezelő keresőmotor alkalmazásokhoz.",
+    "guide": "Kísérleti amd64 verzió. Admin → Nests → Import Egg. Külön tesztszerveren válassz 1024 feletti portot és a Skip Egg Install Script opciót. Első indítás előtt védd a felületet, és csak HTTPS mögött tedd elérhetővé. Frissítés előtt leállított állapotban mentsd a teljes /home/container könyvtárat és az esetleges külső adatbázist. Visszaállításkor használd a mentéshez tartozó image-et. A Wings-teszt még hátravan.\n\nAdj meg egyedi véletlen MEILI_MASTER_KEY értéket. A kliens külön keresőkulcsot kapjon. Mentsd a data.ms könyvtárat.",
+    "image": "ghcr.io/lockgar/vilo-meilisearch:test-1",
+    "digest": "sha256:2f7e46b38fe903635412c62e40600e512f2aa8abfdcb6c7774d6a0cbae5d13c2",
+    "variables": [
+      "MEILI_MASTER_KEY"
+    ],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "nginx-proxy-manager",
+    "name": "Nginx Proxy Manager",
+    "cat": "Hálózat",
+    "desc": "Reverse proxy beállítások kezelése grafikus felületen.",
+    "guide": "Kísérleti linux/amd64 változat. Ellenőrizd a CI eredményt és az image letöltését. Admin → Nests → Import Egg. Külön tesztszerveren válassz 1024 feletti portot és a Skip Egg Install Script opciót. Az első indítás előtt korlátozd az elérést. Használj HTTPS proxyt, cseréld le az alapjelszavakat.\n\nKísérleti adminfelület. A 3000-es belső API-portot ne tedd közzé. A proxyhoz külön 80/443 kiosztás és megfelelő node-beállítás kell. ACME és proxyforgalom nincs igazolva.",
+    "image": "ghcr.io/lockgar/vilo-nginx-proxy-manager:test-1",
+    "digest": "sha256:b7d225432d0ec73d64a84d4efa2d6ef106d7dcc466bda5eb853179843dcfe9f5",
+    "variables": [],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "nominatim",
+    "name": "Nominatim",
+    "cat": "Térképek",
+    "desc": "Címek és koordináták közötti átváltás OpenStreetMap-adatokkal.",
+    "guide": "Kísérleti linux/amd64 változat. Ellenőrizd a CI eredményt és az image letöltését. Admin → Nests → Import Egg. Külön tesztszerveren válassz 1024 feletti portot és a Skip Egg Install Script opciót. Az első indítás előtt korlátozd az elérést. Használj HTTPS proxyt, cseréld le az alapjelszavakat.\n\nHelyi PostgreSQL, első indításkor magyar import. Új régióhoz külön kötet és HTTPS PBF_URL. Az import sok memóriát igényel. Csak belső hálózaton használd.",
+    "image": "ghcr.io/lockgar/vilo-nominatim:test-1",
+    "digest": "sha256:09999623b56ade2d4472c84716b4d8718e609ce9c19236bda851e0057d7765a3",
+    "variables": [
+      "PBF_URL"
+    ],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "ntfy",
+    "name": "ntfy",
+    "cat": "Eszközök",
+    "desc": "Push értesítések küldése egyszerű HTTP-kérésekkel.",
+    "guide": "Kísérleti amd64 verzió. Admin → Nests → Import Egg. Külön tesztszerveren válassz 1024 feletti portot és a Skip Egg Install Script opciót. Első indítás előtt védd a felületet, és csak HTTPS mögött tedd elérhetővé. Frissítés előtt leállított állapotban mentsd a teljes /home/container könyvtárat és az esetleges külső adatbázist. Visszaállításkor használd a mentéshez tartozó image-et. A Wings-teszt még hátravan.\n\nAlapból tiltott hozzáférés. A konténerben a megfelelő auth.db fájllal hozz létre felhasználót és adj témánként jogosultságot. Csatolmányok nélkül.",
+    "image": "ghcr.io/lockgar/vilo-ntfy:test-1",
+    "digest": "sha256:fc89bca102e9d6839dafc6877b5ad9300cfede4ddc2cb7f71feba370e423151d",
+    "variables": [],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "osrm",
+    "name": "OSRM",
+    "cat": "Térképek",
+    "desc": "Autós útvonalak, menetidők és távolságok számítása.",
+    "guide": "Kísérleti linux/amd64 változat. Ellenőrizd a CI eredményt és az image letöltését. Admin → Nests → Import Egg. Külön tesztszerveren válassz 1024 feletti portot és a Skip Egg Install Script opciót. Az első indítás előtt korlátozd az elérést. Használj HTTPS proxyt, cseréld le az alapjelszavakat.\n\nAutós MLD profil, két szál. Első indításkor Magyarország. Más régióhoz új kötet és saját HTTPS PBF_URL kell.",
+    "image": "ghcr.io/lockgar/vilo-osrm:test-1",
+    "digest": "sha256:500a31dd44d6c8936ba691bd3bfa5e6c21731d1e1a4d4212d9d60860c94ed935",
+    "variables": [
+      "PBF_URL"
+    ],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "pairdrop",
+    "name": "PairDrop",
+    "cat": "Fájlkezelés",
+    "desc": "Közvetlen fájlátvitel eszközök között böngészőből.",
+    "guide": "Kísérleti amd64 verzió. Admin → Nests → Import Egg. Külön tesztszerveren válassz 1024 feletti portot és a Skip Egg Install Script opciót. Első indítás előtt védd a felületet, és csak HTTPS mögött tedd elérhetővé. Frissítés előtt leállított állapotban mentsd a teljes /home/container könyvtárat és az esetleges külső adatbázist. Visszaállításkor használd a mentéshez tartozó image-et. A Wings-teszt még hátravan.\n\nHTTPS és WebSocket továbbítás szükséges. Két böngészőből próbáld ki az átvitelt. TURN nincs beállítva.",
+    "image": "ghcr.io/lockgar/vilo-pairdrop:test-1",
+    "digest": "sha256:c8384690393e60816e02e99035006f428dcc0dc78e476bc948e910abf0c43e5d",
+    "variables": [],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "rustdesk-server",
+    "name": "RustDesk Server",
+    "cat": "Hálózat",
+    "desc": "Saját azonosító- és közvetítőszerver távoli asztali kapcsolatokhoz.",
+    "guide": "Kísérleti amd64 verzió. Admin → Nests → Import Egg. Külön tesztszerveren válassz 1024 feletti portot és a Skip Egg Install Script opciót. Első indítás előtt védd a felületet, és csak HTTPS mögött tedd elérhetővé. Frissítés előtt leállított állapotban mentsd a teljes /home/container könyvtárat és az esetleges külső adatbázist. Visszaállításkor használd a mentéshez tartozó image-et. A Wings-teszt még hátravan.\n\nRELAY_HOST legyen a szerver publikus neve port nélkül. Elsődleges port 21116. Foglald le a 21115–21119 TCP és 21116 UDP portokat. A kliensnek csak az id_ed25519.pub tartalmát add át.",
+    "image": "ghcr.io/lockgar/vilo-rustdesk-server:test-1",
+    "digest": "sha256:75b1a469613b7597c825dd21ca77ec2e98ecd2cbc35a74230d13a1ecd3eae3aa",
+    "variables": [
+      "RELAY_HOST"
+    ],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "speedtest-tracker",
+    "name": "Speedtest Tracker",
+    "cat": "Hálózat",
+    "desc": "Internetkapcsolatok sebességmérése és eredményeik követése.",
+    "guide": "Kísérleti amd64 verzió. Admin → Nests → Import Egg. Külön tesztszerveren válassz 1024 feletti portot és a Skip Egg Install Script opciót. Első indítás előtt védd a felületet, és csak HTTPS mögött tedd elérhetővé. Frissítés előtt leállított állapotban mentsd a teljes /home/container könyvtárat és az esetleges külső adatbázist. Visszaállításkor használd a mentéshez tartozó image-et. A Wings-teszt még hátravan.\n\nAPP_URL szükséges. SQLite, állandó key fájl és www könyvtár. A tényleges sávszélességmérés és időzítés külön ellenőrzendő.",
+    "image": "ghcr.io/lockgar/vilo-speedtest-tracker:test-1",
+    "digest": "sha256:08eff9c1172097d0520134fb849c1017a5f760372901d3cf2c0eb2b00352e056",
+    "variables": [
+      "APP_URL"
+    ],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "zabbix",
+    "name": "Zabbix",
+    "cat": "Monitoring",
+    "desc": "Szerverek, hálózatok és alkalmazások felügyelete riasztásokkal.",
+    "guide": "Kísérleti linux/amd64 változat. Ellenőrizd a CI eredményt és az image letöltését. Admin → Nests → Import Egg. Külön tesztszerveren válassz 1024 feletti portot és a Skip Egg Install Script opciót. Az első indítás előtt korlátozd az elérést. Használj HTTPS proxyt, cseréld le az alapjelszavakat.\n\nKülön MySQL 8.0 (utf8mb4_bin) adatbázisba sorrendben importáld a schema, images és data SQL fájlokat a /usr/share/zabbix-server-mysql mappából. Add meg a DB mezőket. Az aktív ügynökökhöz külön 10051/TCP kiosztás kell.",
+    "image": "ghcr.io/lockgar/vilo-zabbix:test-1",
+    "digest": "sha256:2ef150cd1f6baefecde69f8840b2b479c4a1d24501318f24c12939cdb148731b",
+    "variables": [
+      "DB_HOST",
+      "DB_NAME",
+      "DB_USER",
+      "DB_PASSWORD"
+    ],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  }
+]
