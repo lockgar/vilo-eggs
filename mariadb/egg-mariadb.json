@@ -1,0 +1,42 @@
+{
+  "_comment": "ViLo Eggs",
+  "meta": {
+    "version": "PTDL_v2",
+    "update_url": null
+  },
+  "exported_at": "2027-01-01T00:00:00+01:00",
+  "name": "ViLo mariadb",
+  "author": "vilo@vilotech.hu",
+  "description": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/mariadb",
+  "features": null,
+  "docker_images": {
+    "mariadb": "ghcr.io/lockgar/vilo-mariadb:test-1"
+  },
+  "file_denylist": [],
+  "startup": "/opt/vilo/run",
+  "config": {
+    "files": "{}",
+    "startup": "{\"done\": \"ViLo ready\"}",
+    "logs": "{}",
+    "stop": "^C"
+  },
+  "scripts": {
+    "installation": {
+      "script": "#!/bin/sh\nset -eu\necho \"Data will be initialized on first start.\"\n",
+      "container": "alpine:3.22",
+      "entrypoint": "sh"
+    }
+  },
+  "variables": [
+    {
+      "name": "SERVICE_PASSWORD",
+      "env_variable": "SERVICE_PASSWORD",
+      "description": "Unique secret of at least 24 characters",
+      "default_value": "",
+      "user_viewable": false,
+      "user_editable": false,
+      "rules": "required|string|min:24|max:256",
+      "field_type": "text"
+    }
+  ]
+}
