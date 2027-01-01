@@ -1,5 +1,6 @@
 FROM lscr.io/linuxserver/speedtest-tracker:latest
 USER root
+RUN apk add --no-cache tini
 RUN command -v curl || apk add --no-cache curl
 RUN cd /app/www && find . -type l -lname '/config/*' -delete && mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/framework/purifier storage/logs storage/uploads/images storage/uploads/files storage/backups public/uploads themes bootstrap/cache && touch .env
 

@@ -20,4 +20,4 @@ touch "$DB_DATABASE"
 php artisan migrate --force
 (while sleep 60; do php artisan schedule:run; done) &
 ready /
-exec php artisan serve --host=0.0.0.0 --port="$SERVER_PORT" --no-reload
+exec /sbin/tini -g -- php artisan serve --host=0.0.0.0 --port="$SERVER_PORT" --no-reload

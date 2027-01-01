@@ -19,4 +19,4 @@ cd www
 export DB_CONNECTION=mysql
 php artisan migrate --force
 ready /
-exec php artisan serve --host=0.0.0.0 --port="$SERVER_PORT" --no-reload
+exec /sbin/tini -g -- php artisan serve --host=0.0.0.0 --port="$SERVER_PORT" --no-reload
