@@ -2,6 +2,17 @@ const $=s=>document.querySelector(s),grid=$('#grid'),q=$('#q'),modal=$('dialog')
 let data=[],cat='',sort=$('#sort');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const glyphs={
+vikunja:['62dfb9','M3 5L5 7L8 3M12 5H21M3 12L5 14L8 10M12 12H21M3 19L5 21L8 17M12 19H21'],
+'wiki-js':['68afff','M2 5L7 19L12 8L17 19L22 5'],
+n8n:['ff788a','M3 13H10L14 5H21M10 13L15 19H21M2 12H4V14H2ZM19 3H22V6H19ZM19 17H22V20H19Z'],
+'paperless-ngx':['83d986','M6 3H19V18H6ZM2 7V22H15M9 8H16M9 12H14'],
+'snipe-it':['73bcff','M2 3H22V17H2ZM8 21H16M6 7V13M10 7V13M13 7V13M18 7V13'],
+'invoice-ninja':['ffcf74','M4 3H20V22L16 19L12 22L8 19L4 22ZM8 7H16M8 11H16M13 15H16'],
+glpi:['8fbaff','M2 3H22V10H2ZM2 14H22V21H2ZM6 6V7M6 17V18'],
+documenso:['b39aff','M2 20H22M5 16L7 11L17 1L21 5L11 15ZM15 3L19 7'],
+calcom:['aabedc','M3 5H21V21H3ZM7 2V8M17 2V8M3 10H21M8 15H10M14 15H16'],
+zammad:['f89950','M3 3H21V17H12L6 22V17H3ZM8 8H16M8 12H13'],
+baserow:['5acafa','M2 4H22V20H2ZM2 9H22M2 14H22M9 9V20'],
 'eggs-catalog':['65efca','M12 2C7 2 3 12 4 16C6 24 18 24 20 16C21 12 17 2 12 2ZM8 13L12 17L16 10'],
 caddy:['5fc8ff','M19 6A9 9 0 1 0 19 18M12 12H22M18 8L22 12L18 16'],
 prometheus:['ff9367','M5 18C0 10 10 10 9 2Q17 5 15 11L19 7Q23 14 19 18ZM8 22H16'],

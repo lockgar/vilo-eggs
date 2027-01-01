@@ -29,3 +29,14 @@ code-server|code-server|Fejlesztés|Böngészős kódszerkesztő saját munkakö
 qdrant|Qdrant|Adatbázisok|Vektoradatbázis hasonlósági kereséshez.
 typesense|Typesense|Adatbázisok|Gyors szöveges keresés és találatszűrés alkalmazásokhoz.
 ollama|Ollama|AI|Helyi nyelvi modellek kiszolgálása HTTP API-n át.
+vikunja|Vikunja|Vállalat|Feladatlisták, projektek és határidők kezelése.
+wiki-js|Wiki.js|Vállalat|Céges wiki és közös tudásbázis.
+n8n|n8n|Automatizálás|Munkafolyamatok és webhookok kezelése.
+paperless-ngx|Paperless-ngx|Vállalat|Dokumentumtár, keresés és OCR feldolgozás.
+documenso|Documenso|Vállalat|Dokumentumok aláírási folyamatainak előkészítése.
+snipe-it|Snipe-IT|Vállalat|Informatikai eszközök és kiadások nyilvántartása.
+invoice-ninja|Invoice Ninja|Vállalat|Ügyfelek, árajánlatok és számlák kezelése.
+glpi|GLPI|Vállalat|IT-nyilvántartás és hibajegyek.
+calcom|Cal.com|Vállalat|Időpontfoglalás és naptárkezelés.
+zammad|Zammad|Vállalat|Ügyfélszolgálati jegyek és munkafolyamatok.
+baserow|Baserow|Vállalat|Vizuális adatbázis és közösen szerkeszthető táblák.
