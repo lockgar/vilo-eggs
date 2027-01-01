@@ -6,7 +6,7 @@
   },
   "exported_at": "2027-01-01T00:00:00+01:00",
   "name": "ViLo filebrowser",
-  "author": "20364728+lockgar@users.noreply.github.com",
+  "author": "vilo@vilotech.hu",
   "description": "Experimental. Read https://github.com/lockgar/vilo-eggs/tree/main/filebrowser",
   "features": null,
   "docker_images": {

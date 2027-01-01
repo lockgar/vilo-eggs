@@ -6,7 +6,7 @@
   },
   "exported_at": "2027-01-01T00:00:00+01:00",
   "name": "ViLo Eggs Catalog",
-  "author": "20364728+lockgar@users.noreply.github.com",
+  "author": "vilo@vilotech.hu",
   "description": "Self-hosted eggs.vilo.hu catalog. HTTP on SERVER_PORT. Terminate TLS at your reverse proxy.",
   "features": null,
   "docker_images": {
