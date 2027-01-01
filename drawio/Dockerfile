@@ -1,7 +1,7 @@
 FROM jgraph/drawio:latest AS src
 FROM caddy:2-alpine
 RUN apk add --no-cache ca-certificates curl
-COPY --from=src /usr/local/tomcat/webapps/ROOT /web
+COPY --from=src /usr/local/tomcat/webapps/draw /web
 
 RUN rm -rf /web/WEB-INF /web/META-INF && find /web -name "*.jsp" -delete
 RUN test -s /web/index.html

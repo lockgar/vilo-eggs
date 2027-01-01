@@ -11,4 +11,4 @@ ready() {
 }
 ready /
 mkdir -p data
-exec /usr/local/memos/memos --mode prod --port "$SERVER_PORT" --data "$HOME/data"
+exec /usr/local/memos/memos --port "$SERVER_PORT" --data "$HOME/data"

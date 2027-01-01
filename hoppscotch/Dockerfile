@@ -1,7 +1,7 @@
 FROM hoppscotch/hoppscotch-frontend:latest AS src
 FROM caddy:2-alpine
 RUN apk add --no-cache ca-certificates curl
-COPY --from=src /usr/share/nginx/html /web
+COPY --from=src /site/selfhost-web /web
 
 RUN test -s /web/index.html
 LABEL org.opencontainers.image.source="https://github.com/lockgar/vilo-eggs"
