@@ -11,3 +11,6 @@ WORKDIR /home/container
 USER 1000:1000
 HEALTHCHECK NONE
 ENTRYPOINT ["/opt/vilo/run"]
+USER root
+RUN rm -rf /var/log/nginx && ln -s /home/container/data/logs /var/log/nginx && for f in ip_ranges resolvers; do ln -sf /home/container/data/$f.conf /etc/nginx/conf.d/include/$f.conf; done && nginx -V
+USER 1000:1000

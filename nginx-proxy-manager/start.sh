@@ -10,6 +10,8 @@ ready() {
   (while ! curl -fsS --max-time 3 "http://127.0.0.1:$SERVER_PORT$1" >/dev/null 2>&1; do sleep 2; done; echo "ViLo ready") &
 }
 mkdir -p data/logs data/nginx/custom data/custom_ssl certs /tmp/nginx
+touch data/ip_ranges.conf
+awk '/^nameserver / {print "resolver " $2 ";"; exit}' /etc/resolv.conf > data/resolvers.conf
 for dir in proxy_host redirection_host stream dead_host default_host temp; do mkdir -p "data/nginx/$dir"; done
 cat > data/nginx/custom/http.conf <<CONF
 server {
@@ -22,7 +24,7 @@ CONF
 cd /app
 node index.js &
 backend=$!
-nginx -g 'daemon off;' &
+nginx &
 web=$!
 trap 'kill "$web" "$backend" || true; wait; exit 0' TERM INT
 ready /api/
