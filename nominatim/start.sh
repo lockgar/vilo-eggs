@@ -13,7 +13,7 @@ ready() {
 if [ -e region ] && [ "$(cat region)" != "$PBF_URL" ]; then echo "Use a fresh volume for a new region"; exit 1; fi
 if [ ! -e map.osm.pbf ]; then
  printf '%s' "$PBF_URL" > region
- curl --proto '=https' --proto-redir '=https' -fL --retry 3 "$PBF_URL" -o map.part
+ curl --proto '=https' --proto-redir '=https' -fL --retry 5 --retry-connrefused --retry-all-errors "$PBF_URL" -o map.part
  mv map.part map.osm.pbf
 fi
 cp /etc/passwd "$HOME/passwd"
