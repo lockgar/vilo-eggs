@@ -415,5 +415,75 @@
     "variables": [],
     "format": "PTDL_v2",
     "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "paperless-ngx",
+    "name": "ViLo paperless-ngx",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/paperless-ngx",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-paperless-ngx:test-1",
+    "digest": null,
+    "variables": [
+      "APP_URL",
+      "REDIS_URL"
+    ],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "n8n",
+    "name": "ViLo n8n",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/n8n",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-n8n:test-1",
+    "digest": null,
+    "variables": [
+      "APP_URL"
+    ],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "vikunja",
+    "name": "ViLo vikunja",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/vikunja",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-vikunja:test-1",
+    "digest": null,
+    "variables": [
+      "APP_URL"
+    ],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "documenso",
+    "name": "ViLo documenso",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/documenso",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-documenso:test-1",
+    "digest": null,
+    "variables": [
+      "APP_URL",
+      "DATABASE_URL"
+    ],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "wiki-js",
+    "name": "ViLo wiki-js",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/wiki-js",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-wiki-js:test-1",
+    "digest": null,
+    "variables": [],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
   }
 ]
