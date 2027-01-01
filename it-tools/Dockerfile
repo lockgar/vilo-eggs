@@ -1,5 +1,5 @@
 FROM corentinth/it-tools:latest AS src
-FROM alpine:3.22
+FROM caddy:2-alpine
 RUN apk add --no-cache ca-certificates curl
 COPY --from=src /usr/share/nginx/html /web
 

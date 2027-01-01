@@ -10,4 +10,5 @@ ready() {
   (while ! curl -fsS --max-time 3 "http://127.0.0.1:$SERVER_PORT$1" >/dev/null 2>&1; do sleep 2; done; echo "ViLo ready") &
 }
 ready /
-exec busybox httpd -f -p "$SERVER_PORT" -h /web
+printf ":%s {\n root * /web\n try_files {path} /index.html\n file_server\n}\n" "$SERVER_PORT" > Caddyfile
+exec caddy run --config "$HOME/Caddyfile" --adapter caddyfile
