@@ -5,6 +5,23 @@ Pterodactyl Wings alkalmazássablonok • Application templates for Pterodactyl 
 | Alkalmazás / Application | Állapot / Status |
 | --- | --- |
 | [ViLo Eggs Catalog](eggs-catalog/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/eggs-catalog.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/eggs-catalog/egg-eggs-catalog.json) |
+| [Headscale](headscale/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/headscale.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/headscale/egg-headscale.json) |
+| [Traefik](traefik/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/traefik.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/traefik/egg-traefik.json) |
+| [SmokePing](smokeping/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/smokeping.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/smokeping/egg-smokeping.json) |
+| [LibreNMS](librenms/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/librenms.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/librenms/egg-librenms.json) |
+| [NetBox](netbox/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/netbox.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/netbox/egg-netbox.json) |
+| [Technitium DNS](technitium-dns/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/technitium-dns.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/technitium-dns/egg-technitium-dns.json) |
+| [AdGuard Home](adguard-home/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/adguard-home.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/adguard-home/egg-adguard-home.json) |
+| [Grafana Loki](loki/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/loki.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/loki/egg-loki.json) |
+| [Forgejo](forgejo/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/forgejo.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/forgejo/egg-forgejo.json) |
+| [pgAdmin 4](pgadmin/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/pgadmin.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/pgadmin/egg-pgadmin.json) |
+| [CloudBeaver](cloudbeaver/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/cloudbeaver.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/cloudbeaver/egg-cloudbeaver.json) |
+| [Eclipse Mosquitto](mosquitto/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/mosquitto.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/mosquitto/egg-mosquitto.json) |
+| [RabbitMQ](rabbitmq/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/rabbitmq.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/rabbitmq/egg-rabbitmq.json) |
+| [Dragonfly](dragonfly/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/dragonfly.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/dragonfly/egg-dragonfly.json) |
+| [Valkey](valkey/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/valkey.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/valkey/egg-valkey.json) |
+| [MariaDB](mariadb/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/mariadb.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/mariadb/egg-mariadb.json) |
+| [PostgreSQL](postgresql/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/postgresql.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/postgresql/egg-postgresql.json) |
 | [Baserow](baserow/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/baserow.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/baserow/egg-baserow.json) |
 | [Zammad](zammad/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/zammad.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/zammad/egg-zammad.json) |
 | [Cal.com](calcom/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/calcom.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/calcom/egg-calcom.json) |
