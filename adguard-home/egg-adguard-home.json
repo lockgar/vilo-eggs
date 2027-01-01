@@ -27,5 +27,16 @@
       "entrypoint": "sh"
     }
   },
-  "variables": []
+  "variables": [
+    {
+      "name": "SERVICE_PASSWORD",
+      "env_variable": "SERVICE_PASSWORD",
+      "description": "Unique secret of at least 24 characters",
+      "default_value": "",
+      "user_viewable": false,
+      "user_editable": false,
+      "rules": "required|string|min:24|max:72",
+      "field_type": "text"
+    }
+  ]
 }
