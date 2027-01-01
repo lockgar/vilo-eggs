@@ -778,7 +778,9 @@
     "guide": "",
     "image": "ghcr.io/lockgar/vilo-adguard-home:test-1",
     "digest": null,
-    "variables": [],
+    "variables": [
+      "SERVICE_PASSWORD"
+    ],
     "format": "PTDL_v2",
     "startup": "/opt/vilo/run"
   },
