@@ -1,0 +1,52 @@
+{
+  "_comment": "ViLo Eggs",
+  "meta": {
+    "version": "PTDL_v2",
+    "update_url": null
+  },
+  "exported_at": "2027-01-01T00:00:00+01:00",
+  "name": "ViLo calcom",
+  "author": "20364728+lockgar@users.noreply.github.com",
+  "description": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/calcom",
+  "features": null,
+  "docker_images": {
+    "calcom": "ghcr.io/lockgar/vilo-calcom:test-1"
+  },
+  "file_denylist": [],
+  "startup": "/opt/vilo/run",
+  "config": {
+    "files": "{}",
+    "startup": "{\"done\": \"ViLo ready\"}",
+    "logs": "{}",
+    "stop": "^C"
+  },
+  "scripts": {
+    "installation": {
+      "script": "#!/bin/sh\nset -eu\necho \"Data will be initialized on first start.\"\n",
+      "container": "alpine:3.22",
+      "entrypoint": "sh"
+    }
+  },
+  "variables": [
+    {
+      "name": "APP_URL",
+      "env_variable": "APP_URL",
+      "description": "Public HTTPS origin without trailing slash",
+      "default_value": "",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|string|max:1024",
+      "field_type": "text"
+    },
+    {
+      "name": "DATABASE_URL",
+      "env_variable": "DATABASE_URL",
+      "description": "External service URL including credentials",
+      "default_value": "",
+      "user_viewable": false,
+      "user_editable": false,
+      "rules": "required|string|max:1024",
+      "field_type": "text"
+    }
+  ]
+}
