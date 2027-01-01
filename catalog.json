@@ -586,13 +586,69 @@
     "startup": "/opt/vilo/run"
   },
   {
+    "id": "postgresql",
+    "name": "PostgreSQL",
+    "cat": "Adatbázisok",
+    "desc": "Relációs adatbázis UTF-8 kódolással.",
+    "guide": "Relációs adatbázis UTF-8 kódolással. Importáld az egg-postgresql.json fájlt, és válassz 1024 feletti elsődleges portot.\n\nÁllítsd be ezeket a változókat — SERVER_PORT, SERVICE_PASSWORD. A SERVICE_PASSWORD legyen egyedi, 32 véletlen betűből és számjegyből álló jelszó.\n\nAz app adatbázist a postgres rendszergazda hozza létre. Alkalmazásonként adj külön, korlátozott szerepkört. A jelszót később SQL-ben módosítsd.\n\nElőször privát hálózaton teszteld. Frissítés előtt leállított állapotban mentsd a /home/container tartalmát és a kapcsolódó adatbázisokat.",
+    "image": "ghcr.io/lockgar/vilo-postgresql:test-1",
+    "digest": "sha256:af1c2c36ffe8d83cc915e94fd72b5132d387a2e09f4af6805635f4ea1941de8b",
+    "variables": [
+      "SERVICE_PASSWORD"
+    ],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
     "id": "mariadb",
-    "name": "ViLo mariadb",
-    "cat": "Egyéb",
-    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/mariadb",
-    "guide": "",
+    "name": "MariaDB",
+    "cat": "Adatbázisok",
+    "desc": "SQL-kiszolgáló saját alkalmazásfiókkal.",
+    "guide": "SQL-kiszolgáló saját alkalmazásfiókkal. Importáld az egg-mariadb.json fájlt, és válassz 1024 feletti elsődleges portot.\n\nÁllítsd be ezeket a változókat — SERVER_PORT, SERVICE_PASSWORD. A SERVICE_PASSWORD legyen egyedi, 32 véletlen betűből és számjegyből álló jelszó.\n\nAz app felhasználó az app adatbázist éri el. Az első indítás után SQL-ben cserélj jelszót.\n\nElőször privát hálózaton teszteld. Frissítés előtt leállított állapotban mentsd a /home/container tartalmát és a kapcsolódó adatbázisokat.",
     "image": "ghcr.io/lockgar/vilo-mariadb:test-1",
-    "digest": null,
+    "digest": "sha256:115886eab053f0bdc620d6b139fa72c2807b0dceb3d63f98d896cb059838a35c",
+    "variables": [
+      "SERVICE_PASSWORD"
+    ],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "valkey",
+    "name": "Valkey",
+    "cat": "Adatbázisok",
+    "desc": "Memóriabeli kulcs-érték tároló AOF naplóval.",
+    "guide": "Memóriabeli kulcs-érték tároló AOF naplóval. Importáld az egg-valkey.json fájlt, és válassz 1024 feletti elsődleges portot.\n\nÁllítsd be ezeket a változókat — SERVER_PORT, SERVICE_PASSWORD. A SERVICE_PASSWORD legyen egyedi, 32 véletlen betűből és számjegyből álló jelszó.\n\nA kliensben állíts be jelszavas hitelesítést. Az AOF fájloknak hagyj helyet a lemezen.\n\nElőször privát hálózaton teszteld. Frissítés előtt leállított állapotban mentsd a /home/container tartalmát és a kapcsolódó adatbázisokat.",
+    "image": "ghcr.io/lockgar/vilo-valkey:test-1",
+    "digest": "sha256:263afff2e8249fcc426fe33cc70001c8aa9d8b72c1543c7d974080e62e72c732",
+    "variables": [
+      "SERVICE_PASSWORD"
+    ],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "dragonfly",
+    "name": "Dragonfly",
+    "cat": "Adatbázisok",
+    "desc": "Redis-kompatibilis gyorsítótár pillanatképekkel.",
+    "guide": "Redis-kompatibilis gyorsítótár pillanatképekkel. Importáld az egg-dragonfly.json fájlt, és válassz 1024 feletti elsődleges portot.\n\nÁllítsd be ezeket a változókat — SERVER_PORT, SERVICE_PASSWORD. A SERVICE_PASSWORD legyen egyedi, 32 véletlen betűből és számjegyből álló jelszó.\n\nKét feldolgozószállal indul. Szabályosan állítsd le, hogy elkészülhessen a pillanatkép.\n\nElőször privát hálózaton teszteld. Frissítés előtt leállított állapotban mentsd a /home/container tartalmát és a kapcsolódó adatbázisokat.",
+    "image": "ghcr.io/lockgar/vilo-dragonfly:test-1",
+    "digest": "sha256:8e2dffd091fa026470217afb16e9604b2eff38ac6af6d46bc4044571b83b0511",
+    "variables": [
+      "SERVICE_PASSWORD"
+    ],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "rabbitmq",
+    "name": "RabbitMQ",
+    "cat": "Infrastruktúra",
+    "desc": "AMQP üzenetsorok webes felügyelettel.",
+    "guide": "AMQP üzenetsorok webes felügyelettel. Importáld az egg-rabbitmq.json fájlt, és válassz 1024 feletti elsődleges portot.\n\nÁllítsd be ezeket a változókat — SERVER_PORT, SERVICE_PASSWORD. A SERVICE_PASSWORD legyen egyedi, 32 véletlen betűből és számjegyből álló jelszó.\n\nAz elsődleges port AMQP. Az app fiókkal lépj be. A kezelőfelület külön 15672/TCP kiosztást igényel.\n\nElőször privát hálózaton teszteld. Frissítés előtt leállított állapotban mentsd a /home/container tartalmát és a kapcsolódó adatbázisokat.",
+    "image": "ghcr.io/lockgar/vilo-rabbitmq:test-1",
+    "digest": "sha256:a0a634a08bb08120c2f0d46cbd49c5866c8f8b87c85847c322b936ec77891ea7",
     "variables": [
       "SERVICE_PASSWORD"
     ],
@@ -601,12 +657,12 @@
   },
   {
     "id": "mosquitto",
-    "name": "ViLo mosquitto",
-    "cat": "Egyéb",
-    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/mosquitto",
-    "guide": "",
+    "name": "Eclipse Mosquitto",
+    "cat": "Infrastruktúra",
+    "desc": "MQTT üzenetközvetítő tartós tárolással.",
+    "guide": "MQTT üzenetközvetítő tartós tárolással. Importáld az egg-mosquitto.json fájlt, és válassz 1024 feletti elsődleges portot.\n\nÁllítsd be ezeket a változókat — SERVER_PORT, SERVICE_PASSWORD. A SERVICE_PASSWORD legyen egyedi, 32 véletlen betűből és számjegyből álló jelszó.\n\nAz MQTT kliens felhasználóneve app. A megtartott üzenetekhez használd a retain jelzőt.\n\nElőször privát hálózaton teszteld. Frissítés előtt leállított állapotban mentsd a /home/container tartalmát és a kapcsolódó adatbázisokat.",
     "image": "ghcr.io/lockgar/vilo-mosquitto:test-1",
-    "digest": null,
+    "digest": "sha256:6ea53ba4f7377490f47d98a0869460976b6efd2ec6a84cf32ec66a65c9d48808",
     "variables": [
       "SERVICE_PASSWORD"
     ],
@@ -614,30 +670,25 @@
     "startup": "/opt/vilo/run"
   },
   {
-    "id": "librenms",
-    "name": "ViLo librenms",
-    "cat": "Egyéb",
-    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/librenms",
-    "guide": "",
-    "image": "ghcr.io/lockgar/vilo-librenms:test-1",
-    "digest": null,
-    "variables": [
-      "DB_HOST",
-      "DB_NAME",
-      "DB_USER",
-      "DB_PASSWORD"
-    ],
+    "id": "cloudbeaver",
+    "name": "CloudBeaver",
+    "cat": "Adatbázisok",
+    "desc": "Webes SQL-szerkesztő több adatforráshoz.",
+    "guide": "Webes SQL-szerkesztő több adatforráshoz. Importáld az egg-cloudbeaver.json fájlt, és válassz 1024 feletti elsődleges portot.\n\nÁllítsd be ezeket a változókat — SERVER_PORT.\n\nZárt hálózaton fejezd be a webes beállítást. A workspace mappa a kapcsolati adatokat is tartalmazhatja.\n\nElőször privát hálózaton teszteld. Frissítés előtt leállított állapotban mentsd a /home/container tartalmát és a kapcsolódó adatbázisokat.",
+    "image": "ghcr.io/lockgar/vilo-cloudbeaver:test-1",
+    "digest": "sha256:50532f2fb9297036e6a112616b50e83ee3f8c1c5610e6d3a521e40abcc4e68b4",
+    "variables": [],
     "format": "PTDL_v2",
     "startup": "/opt/vilo/run"
   },
   {
     "id": "pgadmin",
-    "name": "ViLo pgadmin",
-    "cat": "Egyéb",
-    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/pgadmin",
-    "guide": "",
+    "name": "pgAdmin 4",
+    "cat": "Adatbázisok",
+    "desc": "PostgreSQL adatbázisok webes kezelése.",
+    "guide": "PostgreSQL adatbázisok webes kezelése. Importáld az egg-pgadmin.json fájlt, és válassz 1024 feletti elsődleges portot.\n\nÁllítsd be ezeket a változókat — SERVER_PORT, SERVICE_PASSWORD, ADMIN_EMAIL. A SERVICE_PASSWORD legyen egyedi, 32 véletlen betűből és számjegyből álló jelszó.\n\nAz első indításkor megadott e-maillel lépj be, majd a szerver hálózati címével add hozzá a PostgreSQL-t.\n\nElőször privát hálózaton teszteld. Frissítés előtt leállított állapotban mentsd a /home/container tartalmát és a kapcsolódó adatbázisokat.",
     "image": "ghcr.io/lockgar/vilo-pgadmin:test-1",
-    "digest": null,
+    "digest": "sha256:a5c66402d404f1c5c1ae5339eec330c49164b5619b549e1621b51103fde01013",
     "variables": [
       "SERVICE_PASSWORD",
       "ADMIN_EMAIL"
@@ -647,24 +698,36 @@
   },
   {
     "id": "forgejo",
-    "name": "ViLo forgejo",
-    "cat": "Egyéb",
-    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/forgejo",
-    "guide": "",
+    "name": "Forgejo",
+    "cat": "Fejlesztés",
+    "desc": "Git-tárolók és hibajegyek saját szerveren.",
+    "guide": "Git-tárolók és hibajegyek saját szerveren. Importáld az egg-forgejo.json fájlt, és válassz 1024 feletti elsődleges portot.\n\nÁllítsd be ezeket a változókat — SERVER_PORT.\n\nA telepítőben válaszd az SQLite-ot és hozd létre az admint. SSH és nyílt regisztráció alapból kikapcsolva.\n\nElőször privát hálózaton teszteld. Frissítés előtt leállított állapotban mentsd a /home/container tartalmát és a kapcsolódó adatbázisokat.",
     "image": "ghcr.io/lockgar/vilo-forgejo:test-1",
-    "digest": null,
+    "digest": "sha256:05d5ad073b7fe6910da8e16ca6f30c81982de5654bbffdb5c4711dbee4ccf8f0",
     "variables": [],
     "format": "PTDL_v2",
     "startup": "/opt/vilo/run"
   },
   {
-    "id": "postgresql",
-    "name": "ViLo postgresql",
-    "cat": "Egyéb",
-    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/postgresql",
-    "guide": "",
-    "image": "ghcr.io/lockgar/vilo-postgresql:test-1",
-    "digest": null,
+    "id": "loki",
+    "name": "Grafana Loki",
+    "cat": "Monitoring",
+    "desc": "Központi naplótároló Grafanához.",
+    "guide": "Központi naplótároló Grafanához. Importáld az egg-loki.json fájlt, és válassz 1024 feletti elsődleges portot.\n\nÁllítsd be ezeket a változókat — SERVER_PORT.\n\nA Grafanában Loki adatforrásként add hozzá a belső HTTP-címet. A végpontot hitelesítő proxyval védd.\n\nElőször privát hálózaton teszteld. Frissítés előtt leállított állapotban mentsd a /home/container tartalmát és a kapcsolódó adatbázisokat.",
+    "image": "ghcr.io/lockgar/vilo-loki:test-1",
+    "digest": "sha256:fd9cadb5499ec828837e8ef016137e5da576d5f0e3e1fa17a3b8937b92c75ea8",
+    "variables": [],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "adguard-home",
+    "name": "AdGuard Home",
+    "cat": "Hálózat",
+    "desc": "DNS-szűrés webes szabálykezeléssel.",
+    "guide": "DNS-szűrés webes szabálykezeléssel. Importáld az egg-adguard-home.json fájlt, és válassz 1024 feletti elsődleges portot.\n\nÁllítsd be ezeket a változókat — SERVER_PORT, SERVICE_PASSWORD. A SERVICE_PASSWORD legyen egyedi, 32 véletlen betűből és számjegyből álló jelszó.\n\nAz admin felület az elsődleges porton érhető el. Az admin fiókkal lépj be. DNS-hez külön 5353/TCP és UDP kiosztás kell. Korlátozd a klienseket.\n\nElőször privát hálózaton teszteld. Frissítés előtt leállított állapotban mentsd a /home/container tartalmát és a kapcsolódó adatbázisokat.",
+    "image": "ghcr.io/lockgar/vilo-adguard-home:test-1",
+    "digest": "sha256:58fe06bd7e26c223c877b3811d114644ae915d28bbfd1643161d163b86bbd16a",
     "variables": [
       "SERVICE_PASSWORD"
     ],
@@ -672,27 +735,27 @@
     "startup": "/opt/vilo/run"
   },
   {
-    "id": "headscale",
-    "name": "ViLo headscale",
-    "cat": "Egyéb",
-    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/headscale",
-    "guide": "",
-    "image": "ghcr.io/lockgar/vilo-headscale:test-1",
-    "digest": null,
+    "id": "technitium-dns",
+    "name": "Technitium DNS",
+    "cat": "Hálózat",
+    "desc": "DNS-zónák és rekordok kezelése.",
+    "guide": "DNS-zónák és rekordok kezelése. Importáld az egg-technitium-dns.json fájlt, és válassz 1024 feletti elsődleges portot.\n\nÁllítsd be ezeket a változókat — SERVER_PORT, SERVICE_PASSWORD. A SERVICE_PASSWORD legyen egyedi, 32 véletlen betűből és számjegyből álló jelszó.\n\nA webes adminfelületen ellenőrizd a DNS figyelési címét, és rendelj hozzá külön TCP és UDP portot (5353). A rekurzió tiltva indul.\n\nElőször privát hálózaton teszteld. Frissítés előtt leállított állapotban mentsd a /home/container tartalmát és a kapcsolódó adatbázisokat.",
+    "image": "ghcr.io/lockgar/vilo-technitium-dns:test-1",
+    "digest": "sha256:0bc78739f05d678b4362cbe4f3bbd940ed40a9cb2731ade03a6de39fb796e76b",
     "variables": [
-      "APP_URL"
+      "SERVICE_PASSWORD"
     ],
     "format": "PTDL_v2",
     "startup": "/opt/vilo/run"
   },
   {
     "id": "netbox",
-    "name": "ViLo netbox",
-    "cat": "Egyéb",
-    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/netbox",
-    "guide": "",
+    "name": "NetBox",
+    "cat": "Infrastruktúra",
+    "desc": "IP-címek és hálózati eszközök nyilvántartása.",
+    "guide": "IP-címek és hálózati eszközök nyilvántartása. Importáld az egg-netbox.json fájlt, és válassz 1024 feletti elsődleges portot.\n\nÁllítsd be ezeket a változókat — SERVER_PORT, SERVICE_PASSWORD, ADMIN_EMAIL, DB_HOST, DB_NAME, DB_USER, DB_PASSWORD, REDIS_HOST, REDIS_PASSWORD. A SERVICE_PASSWORD legyen egyedi, 32 véletlen betűből és számjegyből álló jelszó.\n\nKülön PostgreSQL és Redis szükséges. A webes szolgáltatás mellé a háttérfeladatokhoz külön worker kell. Mentsd a media, secret és pepper fájlokat az adatbázissal együtt.\n\nElőször privát hálózaton teszteld. Frissítés előtt leállított állapotban mentsd a /home/container tartalmát és a kapcsolódó adatbázisokat.",
     "image": "ghcr.io/lockgar/vilo-netbox:test-1",
-    "digest": null,
+    "digest": "sha256:120dafc6c8e71fda50f2e42be0cafcf54ed824200e3d4b210821902fb67258e8",
     "variables": [
       "SERVICE_PASSWORD",
       "ADMIN_EMAIL",
@@ -707,119 +770,56 @@
     "startup": "/opt/vilo/run"
   },
   {
-    "id": "traefik",
-    "name": "ViLo traefik",
-    "cat": "Egyéb",
-    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/traefik",
-    "guide": "",
-    "image": "ghcr.io/lockgar/vilo-traefik:test-1",
-    "digest": null,
-    "variables": [],
-    "format": "PTDL_v2",
-    "startup": "/opt/vilo/run"
-  },
-  {
-    "id": "valkey",
-    "name": "ViLo valkey",
-    "cat": "Egyéb",
-    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/valkey",
-    "guide": "",
-    "image": "ghcr.io/lockgar/vilo-valkey:test-1",
-    "digest": null,
+    "id": "librenms",
+    "name": "LibreNMS",
+    "cat": "Monitoring",
+    "desc": "Hálózatfelügyeleti webfelület MariaDB háttérrel.",
+    "guide": "Hálózatfelügyeleti webfelület MariaDB háttérrel. Importáld az egg-librenms.json fájlt, és válassz 1024 feletti elsődleges portot.\n\nÁllítsd be ezeket a változókat — SERVER_PORT, DB_HOST, DB_NAME, DB_USER, DB_PASSWORD.\n\nKülön MariaDB szükséges migrációs jogosultsággal. A PHP beépített szervere tesztelésre való. Az eszközök lekérdezését külön ellenőrizd.\n\nElőször privát hálózaton teszteld. Frissítés előtt leállított állapotban mentsd a /home/container tartalmát és a kapcsolódó adatbázisokat.",
+    "image": "ghcr.io/lockgar/vilo-librenms:test-1",
+    "digest": "sha256:e1b227befe4fc5384a414125aca20ae163dd7fd563a84bb3443221738346462e",
     "variables": [
-      "SERVICE_PASSWORD"
-    ],
-    "format": "PTDL_v2",
-    "startup": "/opt/vilo/run"
-  },
-  {
-    "id": "dragonfly",
-    "name": "ViLo dragonfly",
-    "cat": "Egyéb",
-    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/dragonfly",
-    "guide": "",
-    "image": "ghcr.io/lockgar/vilo-dragonfly:test-1",
-    "digest": null,
-    "variables": [
-      "SERVICE_PASSWORD"
+      "DB_HOST",
+      "DB_NAME",
+      "DB_USER",
+      "DB_PASSWORD"
     ],
     "format": "PTDL_v2",
     "startup": "/opt/vilo/run"
   },
   {
     "id": "smokeping",
-    "name": "ViLo smokeping",
-    "cat": "Egyéb",
-    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/smokeping",
-    "guide": "",
+    "name": "SmokePing",
+    "cat": "Monitoring",
+    "desc": "Válaszidők mérése és grafikonok készítése.",
+    "guide": "Válaszidők mérése és grafikonok készítése. Importáld az egg-smokeping.json fájlt, és válassz 1024 feletti elsődleges portot.\n\nÁllítsd be ezeket a változókat — SERVER_PORT.\n\nA kezdő Curl próba a helyi webkiszolgálót méri. Adj hozzá saját HTTP-célpontot. ICMP nincs beállítva.\n\nElőször privát hálózaton teszteld. Frissítés előtt leállított állapotban mentsd a /home/container tartalmát és a kapcsolódó adatbázisokat.",
     "image": "ghcr.io/lockgar/vilo-smokeping:test-1",
-    "digest": null,
+    "digest": "sha256:58b637b18effdd5d2246f38bc52d090f32cf07e6646f7ff8819abccac56695f2",
     "variables": [],
     "format": "PTDL_v2",
     "startup": "/opt/vilo/run"
   },
   {
-    "id": "loki",
-    "name": "ViLo loki",
-    "cat": "Egyéb",
-    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/loki",
-    "guide": "",
-    "image": "ghcr.io/lockgar/vilo-loki:test-1",
-    "digest": null,
+    "id": "traefik",
+    "name": "Traefik",
+    "cat": "Hálózat",
+    "desc": "Fordított proxy fájlból olvasott szabályokkal.",
+    "guide": "Fordított proxy fájlból olvasott szabályokkal. Importáld az egg-traefik.json fájlt, és válassz 1024 feletti elsődleges portot.\n\nÁllítsd be ezeket a változókat — SERVER_PORT.\n\nA rules mappába tegyél dinamikus YAML szabályokat a web belépési ponthoz. Állapotpróba a /ping útvonalon. Nincs Docker socket.\n\nElőször privát hálózaton teszteld. Frissítés előtt leállított állapotban mentsd a /home/container tartalmát és a kapcsolódó adatbázisokat.",
+    "image": "ghcr.io/lockgar/vilo-traefik:test-1",
+    "digest": "sha256:fb94c65138356c7ec52c07c038623039e92c4b0ce67785abb42a4dc780857f97",
     "variables": [],
     "format": "PTDL_v2",
     "startup": "/opt/vilo/run"
   },
   {
-    "id": "adguard-home",
-    "name": "ViLo adguard-home",
-    "cat": "Egyéb",
-    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/adguard-home",
-    "guide": "",
-    "image": "ghcr.io/lockgar/vilo-adguard-home:test-1",
-    "digest": null,
+    "id": "headscale",
+    "name": "Headscale",
+    "cat": "Hálózat",
+    "desc": "Saját vezérlőszerver Tailscale-kliensekhez.",
+    "guide": "Saját vezérlőszerver Tailscale-kliensekhez. Importáld az egg-headscale.json fájlt, és válassz 1024 feletti elsődleges portot.\n\nÁllítsd be ezeket a változókat — SERVER_PORT, APP_URL.\n\nAz APP_URL legyen a HTTPS proxy címe. Az állapot SQLite-ban van. Biztosíts kimenő kapcsolatot a DERP-listához.\n\nElőször privát hálózaton teszteld. Frissítés előtt leállított állapotban mentsd a /home/container tartalmát és a kapcsolódó adatbázisokat.",
+    "image": "ghcr.io/lockgar/vilo-headscale:test-1",
+    "digest": "sha256:da1e5c430f5bd7df8455ddc4ff6fdbd2f3475c87bb08beaeeb16fa91aedd81bd",
     "variables": [
-      "SERVICE_PASSWORD"
-    ],
-    "format": "PTDL_v2",
-    "startup": "/opt/vilo/run"
-  },
-  {
-    "id": "rabbitmq",
-    "name": "ViLo rabbitmq",
-    "cat": "Egyéb",
-    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/rabbitmq",
-    "guide": "",
-    "image": "ghcr.io/lockgar/vilo-rabbitmq:test-1",
-    "digest": null,
-    "variables": [
-      "SERVICE_PASSWORD"
-    ],
-    "format": "PTDL_v2",
-    "startup": "/opt/vilo/run"
-  },
-  {
-    "id": "cloudbeaver",
-    "name": "ViLo cloudbeaver",
-    "cat": "Egyéb",
-    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/cloudbeaver",
-    "guide": "",
-    "image": "ghcr.io/lockgar/vilo-cloudbeaver:test-1",
-    "digest": null,
-    "variables": [],
-    "format": "PTDL_v2",
-    "startup": "/opt/vilo/run"
-  },
-  {
-    "id": "technitium-dns",
-    "name": "ViLo technitium-dns",
-    "cat": "Egyéb",
-    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/technitium-dns",
-    "guide": "",
-    "image": "ghcr.io/lockgar/vilo-technitium-dns:test-1",
-    "digest": null,
-    "variables": [
-      "SERVICE_PASSWORD"
+      "APP_URL"
     ],
     "format": "PTDL_v2",
     "startup": "/opt/vilo/run"
