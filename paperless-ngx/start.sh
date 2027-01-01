@@ -9,12 +9,13 @@ mkdir -p "$TMPDIR"
 ready() {
   (while ! curl -fsS --max-time 3 "http://127.0.0.1:$SERVER_PORT$1" >/dev/null 2>&1; do sleep 2; done; echo "ViLo ready") &
 }
-ready /
+if [ "${1:-}" != admin ]; then ready /; fi
 if [ ! -s secret ]; then od -An -N32 -tx1 /dev/urandom | tr -d ' \n' > secret; fi
 secret=$(cat secret)
 mkdir -p data media consume export
 export PAPERLESS_URL="$APP_URL" PAPERLESS_SECRET_KEY="$secret" PAPERLESS_REDIS="$REDIS_URL" PAPERLESS_DATA_DIR="$HOME/data" PAPERLESS_MEDIA_ROOT="$HOME/media" PAPERLESS_CONSUMPTION_DIR="$HOME/consume" PAPERLESS_EXPORT_DIR="$HOME/export" PAPERLESS_LOGGING_DIR="$HOME/data/log" PAPERLESS_STATICDIR=/usr/src/paperless/static
 cd /usr/src/paperless/src
+if [ "${1:-}" = admin ]; then exec python3 manage.py createsuperuser; fi
 python3 manage.py migrate --noinput
 celery -A paperless worker -c 1 -B --schedule="$HOME/data/schedule" &
 worker=$!
