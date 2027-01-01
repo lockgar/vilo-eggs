@@ -13,6 +13,16 @@ Pterodactyl Wings alkalmazássablonok • Application templates for Pterodactyl 
 | [zabbix](zabbix/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/zabbix.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/zabbix/egg-zabbix.json) |
 | [nextcloud](nextcloud/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/nextcloud.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/nextcloud/egg-nextcloud.json) |
 | [nginx-proxy-manager](nginx-proxy-manager/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/nginx-proxy-manager.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/nginx-proxy-manager/egg-nginx-proxy-manager.json) |
+| [it-tools](it-tools/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/it-tools.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/it-tools/egg-it-tools.json) |
+| [pairdrop](pairdrop/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/pairdrop.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/pairdrop/egg-pairdrop.json) |
+| [beszel](beszel/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/beszel.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/beszel/egg-beszel.json) |
+| [filebrowser](filebrowser/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/filebrowser.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/filebrowser/egg-filebrowser.json) |
+| [ntfy](ntfy/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/ntfy.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/ntfy/egg-ntfy.json) |
+| [meilisearch](meilisearch/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/meilisearch.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/meilisearch/egg-meilisearch.json) |
+| [stirling-pdf](stirling-pdf/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/stirling-pdf.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/stirling-pdf/egg-stirling-pdf.json) |
+| [bookstack](bookstack/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/bookstack.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/bookstack/egg-bookstack.json) |
+| [speedtest-tracker](speedtest-tracker/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/speedtest-tracker.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/speedtest-tracker/egg-speedtest-tracker.json) |
+| [rustdesk-server](rustdesk-server/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/rustdesk-server.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/rustdesk-server/egg-rustdesk-server.json) |
 | [Vaultwarden](vaultwarden/) | Kísérleti / Experimental |
 
 Éles adatok előtt külön tesztpéldányon ellenőrizd a mentést és a visszaállítást.
@@ -39,6 +49,6 @@ bash ci/pull-tested.sh uptime-kuma
 
 ## Teszthatárok / Test scope
 
-A CI amd64 Linuxon ellenőrzi az indítást és HTTP-választ két konténerben, azonos adatkönyvtárral, root jog és írható rendszerpartíció nélkül. A Wings importot, az adat-visszaállítást és a teljes webes beállítást külön ellenőrizd. Az OSRM monacói, a Nominatim generált kis térképet használ a tesztben. Az adminisztrációs felületeket első indítás előtt védd hálózati korlátozással. A tesztkiadásokhoz ne használj éles titkokat.
+A RustDesk tesztje a két fő TCP portot és a kulcs megmaradását ellenőrzi. A többi szolgáltatásnál a CI amd64 Linuxon ellenőrzi az indítást és HTTP-választ két konténerben, azonos adatkönyvtárral, root jog és írható rendszerpartíció nélkül. A Wings importot, az adat-visszaállítást és a teljes webes beállítást külön ellenőrizd. Az OSRM monacói, a Nominatim generált kis térképet használ a tesztben. Az adminisztrációs felületeket első indítás előtt védd hálózati korlátozással. A tesztkiadásokhoz ne használj éles titkokat.
 
-CI checks startup and HTTP response on Linux amd64 twice with shared storage, non-root UID and read-only root filesystem. Validate Wings import, restore and full setup separately. OSRM uses Monaco and Nominatim uses a synthetic map in CI. Restrict administrative interfaces before first boot. Do not use production secrets with test builds.
+RustDesk checks its two main TCP ports and key persistence. For other services CI checks startup and HTTP response on Linux amd64 twice with shared storage, non-root UID and read-only root filesystem. Validate Wings import, restore and full setup separately. OSRM uses Monaco and Nominatim uses a synthetic map in CI. Restrict administrative interfaces before first boot. Do not use production secrets with test builds.
