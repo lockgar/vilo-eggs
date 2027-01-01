@@ -417,28 +417,13 @@
     "startup": "/opt/vilo/run"
   },
   {
-    "id": "zammad",
-    "name": "ViLo zammad",
-    "cat": "Egyéb",
-    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/zammad",
-    "guide": "",
-    "image": "ghcr.io/lockgar/vilo-zammad:test-1",
-    "digest": null,
-    "variables": [
-      "DATABASE_URL",
-      "REDIS_URL"
-    ],
-    "format": "PTDL_v2",
-    "startup": "/opt/vilo/run"
-  },
-  {
-    "id": "n8n",
-    "name": "ViLo n8n",
-    "cat": "Egyéb",
-    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/n8n",
-    "guide": "",
-    "image": "ghcr.io/lockgar/vilo-n8n:test-1",
-    "digest": null,
+    "id": "vikunja",
+    "name": "Vikunja",
+    "cat": "Vállalat",
+    "desc": "Feladatlisták, projektek és határidők kezelése.",
+    "guide": "APP_URL a külső HTTPS cím. SQLite-adatbázis, files könyvtár és secret fájl. Az első regisztrációt privát hálózaton végezd.\n\nKísérleti linux/amd64. Admin → Nests → Import Egg. Külön tesztszerveren válassz 1024 feletti portot és a Skip Egg Install Script opciót. Első indítás előtt korlátozd az elérést. Használj HTTPS proxyt. Az APP_URL végére ne tegyél perjelet. A külső adatbázis legyen külön tesztpéldány, az indítás automatikus migrációt végezhet. Titkokat csak a saját szervereden adj meg. A valódi Wings-teszt még hátravan.",
+    "image": "ghcr.io/lockgar/vilo-vikunja:test-1",
+    "digest": "sha256:005e7abe72019e86cb8b3193040263705e7bd898e7a67acc52c1a41a2edae2a5",
     "variables": [
       "APP_URL"
     ],
@@ -446,13 +431,54 @@
     "startup": "/opt/vilo/run"
   },
   {
+    "id": "wiki-js",
+    "name": "Wiki.js",
+    "cat": "Vállalat",
+    "desc": "Céges wiki és közös tudásbázis.",
+    "guide": "A telepítőben hozd létre az első admint. A wiki.sqlite és a data mappa együtt mentendő. A 2-es főverzióhoz készült.\n\nKísérleti linux/amd64. Admin → Nests → Import Egg. Külön tesztszerveren válassz 1024 feletti portot és a Skip Egg Install Script opciót. Első indítás előtt korlátozd az elérést. Használj HTTPS proxyt. Az APP_URL végére ne tegyél perjelet. A külső adatbázis legyen külön tesztpéldány, az indítás automatikus migrációt végezhet. Titkokat csak a saját szervereden adj meg. A valódi Wings-teszt még hátravan.",
+    "image": "ghcr.io/lockgar/vilo-wiki-js:test-1",
+    "digest": "sha256:6c9c047cfa77b1de51617bbea2798f03edb967cfa31e0a0eb42823de65f1e4c2",
+    "variables": [],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "n8n",
+    "name": "n8n",
+    "cat": "Automatizálás",
+    "desc": "Munkafolyamatok és webhookok kezelése.",
+    "guide": "APP_URL a publikus HTTPS cím. A .n8n mappát a secret fájllal együtt mentsd. Csak megbízható admin szerkeszthessen folyamatokat. Webhookokhoz a proxybeállításokat külön teszteld.\n\nKísérleti linux/amd64. Admin → Nests → Import Egg. Külön tesztszerveren válassz 1024 feletti portot és a Skip Egg Install Script opciót. Első indítás előtt korlátozd az elérést. Használj HTTPS proxyt. Az APP_URL végére ne tegyél perjelet. A külső adatbázis legyen külön tesztpéldány, az indítás automatikus migrációt végezhet. Titkokat csak a saját szervereden adj meg. A valódi Wings-teszt még hátravan.",
+    "image": "ghcr.io/lockgar/vilo-n8n:test-1",
+    "digest": "sha256:aaf355bac014734c3a042454be3fbd763ff1b2c293b7d82416930452b6db8dab",
+    "variables": [
+      "APP_URL"
+    ],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "paperless-ngx",
+    "name": "Paperless-ngx",
+    "cat": "Vállalat",
+    "desc": "Dokumentumtár, keresés és OCR feldolgozás.",
+    "guide": "APP_URL és külön Redis-cím szükséges a REDIS_URL mezőben. Az admin létrehozásához a futó konténerben interaktív terminálban futtasd a /opt/vilo/run admin parancsot. A consume mappába tegyél próbadokumentumot. Az OCR nyelveit külön ellenőrizd.\n\nKísérleti linux/amd64. Admin → Nests → Import Egg. Külön tesztszerveren válassz 1024 feletti portot és a Skip Egg Install Script opciót. Első indítás előtt korlátozd az elérést. Használj HTTPS proxyt. Az APP_URL végére ne tegyél perjelet. A külső adatbázis legyen külön tesztpéldány, az indítás automatikus migrációt végezhet. Titkokat csak a saját szervereden adj meg. A valódi Wings-teszt még hátravan.",
+    "image": "ghcr.io/lockgar/vilo-paperless-ngx:test-1",
+    "digest": "sha256:67350ebd9d684b0760f9ae4915cfd353596227d41976f1a5bfdff06253d2e941",
+    "variables": [
+      "APP_URL",
+      "REDIS_URL"
+    ],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
     "id": "documenso",
-    "name": "ViLo documenso",
-    "cat": "Egyéb",
-    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/documenso",
-    "guide": "",
+    "name": "Documenso",
+    "cat": "Vállalat",
+    "desc": "Dokumentumok aláírási folyamatainak előkészítése.",
+    "guide": "APP_URL és PostgreSQL DATABASE_URL kell. Az aláíró tanúsítvány és a levelezés nincs beállítva. Az API-teszt nem igazolja az aláírást. A secret megőrzése szükséges.\n\nKísérleti linux/amd64. Admin → Nests → Import Egg. Külön tesztszerveren válassz 1024 feletti portot és a Skip Egg Install Script opciót. Első indítás előtt korlátozd az elérést. Használj HTTPS proxyt. Az APP_URL végére ne tegyél perjelet. A külső adatbázis legyen külön tesztpéldány, az indítás automatikus migrációt végezhet. Titkokat csak a saját szervereden adj meg. A valódi Wings-teszt még hátravan.",
     "image": "ghcr.io/lockgar/vilo-documenso:test-1",
-    "digest": null,
+    "digest": "sha256:c09c610fd5de2880e3c258f02c7c2e34ad60af33dc3a68062b9ebc2856771f6b",
     "variables": [
       "APP_URL",
       "DATABASE_URL"
@@ -461,71 +487,31 @@
     "startup": "/opt/vilo/run"
   },
   {
-    "id": "glpi",
-    "name": "ViLo glpi",
-    "cat": "Egyéb",
-    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/glpi",
-    "guide": "",
-    "image": "ghcr.io/lockgar/vilo-glpi:test-1",
-    "digest": null,
+    "id": "snipe-it",
+    "name": "Snipe-IT",
+    "cat": "Vállalat",
+    "desc": "Informatikai eszközök és kiadások nyilvántartása.",
+    "guide": "APP_URL és üres MariaDB szükséges. A telepítőben fejezd be a beállítást. Mentsd a key fájlt és a www könyvtárat. PHP tesztkiszolgáló, a www frissítése kézi.\n\nKísérleti linux/amd64. Admin → Nests → Import Egg. Külön tesztszerveren válassz 1024 feletti portot és a Skip Egg Install Script opciót. Első indítás előtt korlátozd az elérést. Használj HTTPS proxyt. Az APP_URL végére ne tegyél perjelet. A külső adatbázis legyen külön tesztpéldány, az indítás automatikus migrációt végezhet. Titkokat csak a saját szervereden adj meg. A valódi Wings-teszt még hátravan.",
+    "image": "ghcr.io/lockgar/vilo-snipe-it:test-1",
+    "digest": "sha256:3a80f267169c9cc55c82147b8fde46ba48a0949303d4525b3b8f79016fb46bfc",
     "variables": [
+      "APP_URL",
       "DB_HOST",
       "DB_DATABASE",
       "DB_USERNAME",
       "DB_PASSWORD"
-    ],
-    "format": "PTDL_v2",
-    "startup": "/opt/vilo/run"
-  },
-  {
-    "id": "paperless-ngx",
-    "name": "ViLo paperless-ngx",
-    "cat": "Egyéb",
-    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/paperless-ngx",
-    "guide": "",
-    "image": "ghcr.io/lockgar/vilo-paperless-ngx:test-1",
-    "digest": null,
-    "variables": [
-      "APP_URL",
-      "REDIS_URL"
-    ],
-    "format": "PTDL_v2",
-    "startup": "/opt/vilo/run"
-  },
-  {
-    "id": "wiki-js",
-    "name": "ViLo wiki-js",
-    "cat": "Egyéb",
-    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/wiki-js",
-    "guide": "",
-    "image": "ghcr.io/lockgar/vilo-wiki-js:test-1",
-    "digest": null,
-    "variables": [],
-    "format": "PTDL_v2",
-    "startup": "/opt/vilo/run"
-  },
-  {
-    "id": "vikunja",
-    "name": "ViLo vikunja",
-    "cat": "Egyéb",
-    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/vikunja",
-    "guide": "",
-    "image": "ghcr.io/lockgar/vilo-vikunja:test-1",
-    "digest": null,
-    "variables": [
-      "APP_URL"
     ],
     "format": "PTDL_v2",
     "startup": "/opt/vilo/run"
   },
   {
     "id": "invoice-ninja",
-    "name": "ViLo invoice-ninja",
-    "cat": "Egyéb",
-    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/invoice-ninja",
-    "guide": "",
+    "name": "Invoice Ninja",
+    "cat": "Vállalat",
+    "desc": "Ügyfelek, árajánlatok és számlák kezelése.",
+    "guide": "APP_URL és külön MariaDB szükséges. A key és a www mentendő. Tesztkiszolgáló, kézi www frissítés. PDF, ütemezés, levelezés és magyar számlázási megfelelőség nincs ellenőrizve.\n\nKísérleti linux/amd64. Admin → Nests → Import Egg. Külön tesztszerveren válassz 1024 feletti portot és a Skip Egg Install Script opciót. Első indítás előtt korlátozd az elérést. Használj HTTPS proxyt. Az APP_URL végére ne tegyél perjelet. A külső adatbázis legyen külön tesztpéldány, az indítás automatikus migrációt végezhet. Titkokat csak a saját szervereden adj meg. A valódi Wings-teszt még hátravan.",
     "image": "ghcr.io/lockgar/vilo-invoice-ninja:test-1",
-    "digest": null,
+    "digest": "sha256:5f6cbd646de1da9a7d4d39fe55be050723bf9013965a92f8653bd5357b3b321f",
     "variables": [
       "APP_URL",
       "DB_HOST",
@@ -537,31 +523,14 @@
     "startup": "/opt/vilo/run"
   },
   {
-    "id": "baserow",
-    "name": "ViLo baserow",
-    "cat": "Egyéb",
-    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/baserow",
-    "guide": "",
-    "image": "ghcr.io/lockgar/vilo-baserow:test-1",
-    "digest": null,
+    "id": "glpi",
+    "name": "GLPI",
+    "cat": "Vállalat",
+    "desc": "IT-nyilvántartás és hibajegyek.",
+    "guide": "Külön üres MariaDB szükséges. Az első belépés után cseréld a kezdeti jelszavakat. Mentsd a config, marketplace és files könyvtárakat. PHP tesztkiszolgáló.\n\nKísérleti linux/amd64. Admin → Nests → Import Egg. Külön tesztszerveren válassz 1024 feletti portot és a Skip Egg Install Script opciót. Első indítás előtt korlátozd az elérést. Használj HTTPS proxyt. Az APP_URL végére ne tegyél perjelet. A külső adatbázis legyen külön tesztpéldány, az indítás automatikus migrációt végezhet. Titkokat csak a saját szervereden adj meg. A valódi Wings-teszt még hátravan.",
+    "image": "ghcr.io/lockgar/vilo-glpi:test-1",
+    "digest": "sha256:796cd3d69d9d4a3f83fac8fb624a71098f51d6b21799932f0ef605c151dd2965",
     "variables": [
-      "APP_URL",
-      "DATABASE_URL",
-      "REDIS_URL"
-    ],
-    "format": "PTDL_v2",
-    "startup": "/opt/vilo/run"
-  },
-  {
-    "id": "snipe-it",
-    "name": "ViLo snipe-it",
-    "cat": "Egyéb",
-    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/snipe-it",
-    "guide": "",
-    "image": "ghcr.io/lockgar/vilo-snipe-it:test-1",
-    "digest": null,
-    "variables": [
-      "APP_URL",
       "DB_HOST",
       "DB_DATABASE",
       "DB_USERNAME",
@@ -572,15 +541,46 @@
   },
   {
     "id": "calcom",
-    "name": "ViLo calcom",
-    "cat": "Egyéb",
-    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/calcom",
-    "guide": "",
+    "name": "Cal.com",
+    "cat": "Vállalat",
+    "desc": "Időpontfoglalás és naptárkezelés.",
+    "guide": "APP_URL, PostgreSQL DATABASE_URL és tartós secret szükséges. Külső naptárak, levelezés és foglalási folyamat külön ellenőrzendő.\n\nKísérleti linux/amd64. Admin → Nests → Import Egg. Külön tesztszerveren válassz 1024 feletti portot és a Skip Egg Install Script opciót. Első indítás előtt korlátozd az elérést. Használj HTTPS proxyt. Az APP_URL végére ne tegyél perjelet. A külső adatbázis legyen külön tesztpéldány, az indítás automatikus migrációt végezhet. Titkokat csak a saját szervereden adj meg. A valódi Wings-teszt még hátravan.",
     "image": "ghcr.io/lockgar/vilo-calcom:test-1",
-    "digest": null,
+    "digest": "sha256:3a58739542bf51770984cb8ff8e35d7e0064eaea2446e5aa13784ccce548af93",
     "variables": [
       "APP_URL",
       "DATABASE_URL"
+    ],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "zammad",
+    "name": "Zammad",
+    "cat": "Vállalat",
+    "desc": "Ügyfélszolgálati jegyek és munkafolyamatok.",
+    "guide": "PostgreSQL DATABASE_URL és REDIS_URL kell. A WebSockethez a proxy külön 6042-es TCP célpontot igényel. Elasticsearch nincs beállítva. Mentsd a storage könyvtárat és a secret fájlt.\n\nKísérleti linux/amd64. Admin → Nests → Import Egg. Külön tesztszerveren válassz 1024 feletti portot és a Skip Egg Install Script opciót. Első indítás előtt korlátozd az elérést. Használj HTTPS proxyt. Az APP_URL végére ne tegyél perjelet. A külső adatbázis legyen külön tesztpéldány, az indítás automatikus migrációt végezhet. Titkokat csak a saját szervereden adj meg. A valódi Wings-teszt még hátravan.",
+    "image": "ghcr.io/lockgar/vilo-zammad:test-1",
+    "digest": "sha256:f452f5ebe3d3fa8060154cc0956fba886ab1a36b9af25f08a634c1967a569272",
+    "variables": [
+      "DATABASE_URL",
+      "REDIS_URL"
+    ],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "baserow",
+    "name": "Baserow",
+    "cat": "Vállalat",
+    "desc": "Vizuális adatbázis és közösen szerkeszthető táblák.",
+    "guide": "APP_URL, PostgreSQL DATABASE_URL és külön REDIS_URL kell. Mentsd a media könyvtárat és a secret fájlt. A háttérfeladatokat és egyidejű szerkesztést külön teszteld.\n\nKísérleti linux/amd64. Admin → Nests → Import Egg. Külön tesztszerveren válassz 1024 feletti portot és a Skip Egg Install Script opciót. Első indítás előtt korlátozd az elérést. Használj HTTPS proxyt. Az APP_URL végére ne tegyél perjelet. A külső adatbázis legyen külön tesztpéldány, az indítás automatikus migrációt végezhet. Titkokat csak a saját szervereden adj meg. A valódi Wings-teszt még hátravan.",
+    "image": "ghcr.io/lockgar/vilo-baserow:test-1",
+    "digest": "sha256:7209a0f08934fc7d0d2eedd3272dabedbeda412590c0d37db1cfa0892f53badb",
+    "variables": [
+      "APP_URL",
+      "DATABASE_URL",
+      "REDIS_URL"
     ],
     "format": "PTDL_v2",
     "startup": "/opt/vilo/run"
