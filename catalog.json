@@ -614,6 +614,23 @@
     "startup": "/opt/vilo/run"
   },
   {
+    "id": "librenms",
+    "name": "ViLo librenms",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/librenms",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-librenms:test-1",
+    "digest": null,
+    "variables": [
+      "DB_HOST",
+      "DB_NAME",
+      "DB_USER",
+      "DB_PASSWORD"
+    ],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
     "id": "pgadmin",
     "name": "ViLo pgadmin",
     "cat": "Egyéb",
@@ -655,6 +672,41 @@
     "startup": "/opt/vilo/run"
   },
   {
+    "id": "headscale",
+    "name": "ViLo headscale",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/headscale",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-headscale:test-1",
+    "digest": null,
+    "variables": [
+      "APP_URL"
+    ],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "netbox",
+    "name": "ViLo netbox",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/netbox",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-netbox:test-1",
+    "digest": null,
+    "variables": [
+      "SERVICE_PASSWORD",
+      "ADMIN_EMAIL",
+      "DB_HOST",
+      "DB_NAME",
+      "DB_USER",
+      "DB_PASSWORD",
+      "REDIS_HOST",
+      "REDIS_PASSWORD"
+    ],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
     "id": "traefik",
     "name": "ViLo traefik",
     "cat": "Egyéb",
@@ -691,6 +743,30 @@
     "variables": [
       "SERVICE_PASSWORD"
     ],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "smokeping",
+    "name": "ViLo smokeping",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/smokeping",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-smokeping:test-1",
+    "digest": null,
+    "variables": [],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "loki",
+    "name": "ViLo loki",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/loki",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-loki:test-1",
+    "digest": null,
+    "variables": [],
     "format": "PTDL_v2",
     "startup": "/opt/vilo/run"
   },
