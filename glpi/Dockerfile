@@ -9,3 +9,4 @@ USER 1000:1000
 WORKDIR /home/container
 HEALTHCHECK NONE
 ENTRYPOINT ["tini","-g","--","/opt/vilo/run"]
+STOPSIGNAL SIGTERM
