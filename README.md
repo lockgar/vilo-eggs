@@ -3,6 +3,7 @@
 Pterodactyl Wings alkalmazássablonok • Application templates for Pterodactyl Wings
 
 | Alkalmazás / Application | Állapot / Status |
+| [ViLo Eggs Catalog](eggs-catalog/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/eggs-catalog.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/eggs-catalog/egg-eggs-catalog.json) |
 | --- | --- |
 | [uptime-kuma](uptime-kuma/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/uptime-kuma.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/uptime-kuma/egg-uptime-kuma.json) |
 | [grafana](grafana/) | [CI](https://github.com/lockgar/vilo-eggs/actions/workflows/grafana.yml) · [JSON](https://raw.githubusercontent.com/lockgar/vilo-eggs/main/grafana/egg-grafana.json) |

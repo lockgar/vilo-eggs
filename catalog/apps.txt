@@ -18,3 +18,4 @@ pairdrop|PairDrop|Fájlkezelés|Közvetlen fájlátvitel eszközök között bö
 rustdesk-server|RustDesk Server|Hálózat|Saját azonosító- és közvetítőszerver távoli asztali kapcsolatokhoz.
 speedtest-tracker|Speedtest Tracker|Hálózat|Internetkapcsolatok sebességmérése és eredményeik követése.
 zabbix|Zabbix|Monitoring|Szerverek, hálózatok és alkalmazások felügyelete riasztásokkal.
+eggs-catalog|ViLo Eggs|Eszközök|A teljes alkalmazáskatalógus saját Pterodactyl szerveren, automatikus GitHub-szinkronnal.
