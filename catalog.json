@@ -825,36 +825,31 @@
     "startup": "/opt/vilo/run"
   },
   {
-    "id": "changedetection",
-    "name": "ViLo changedetection",
+    "id": "linkwarden",
+    "name": "ViLo linkwarden",
     "cat": "Egyéb",
-    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/changedetection",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/linkwarden",
     "guide": "",
-    "image": "ghcr.io/lockgar/vilo-changedetection:test-1",
+    "image": "ghcr.io/lockgar/vilo-linkwarden:test-1",
     "digest": null,
-    "variables": [],
+    "variables": [
+      "SERVICE_PASSWORD",
+      "DB_HOST",
+      "DB_USER",
+      "DB_NAME",
+      "DB_PASSWORD",
+      "APP_URL"
+    ],
     "format": "PTDL_v2",
     "startup": "/opt/vilo/run"
   },
   {
-    "id": "jellyseerr",
-    "name": "ViLo jellyseerr",
+    "id": "whisper",
+    "name": "ViLo whisper",
     "cat": "Egyéb",
-    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/jellyseerr",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/whisper",
     "guide": "",
-    "image": "ghcr.io/lockgar/vilo-jellyseerr:test-1",
-    "digest": null,
-    "variables": [],
-    "format": "PTDL_v2",
-    "startup": "/opt/vilo/run"
-  },
-  {
-    "id": "owncast",
-    "name": "ViLo owncast",
-    "cat": "Egyéb",
-    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/owncast",
-    "guide": "",
-    "image": "ghcr.io/lockgar/vilo-owncast:test-1",
+    "image": "ghcr.io/lockgar/vilo-whisper:test-1",
     "digest": null,
     "variables": [],
     "format": "PTDL_v2",
@@ -873,48 +868,12 @@
     "startup": "/opt/vilo/run"
   },
   {
-    "id": "freshrss",
-    "name": "ViLo freshrss",
+    "id": "snapcast",
+    "name": "ViLo snapcast",
     "cat": "Egyéb",
-    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/freshrss",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/snapcast",
     "guide": "",
-    "image": "ghcr.io/lockgar/vilo-freshrss:test-1",
-    "digest": null,
-    "variables": [],
-    "format": "PTDL_v2",
-    "startup": "/opt/vilo/run"
-  },
-  {
-    "id": "komga",
-    "name": "ViLo komga",
-    "cat": "Egyéb",
-    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/komga",
-    "guide": "",
-    "image": "ghcr.io/lockgar/vilo-komga:test-1",
-    "digest": null,
-    "variables": [],
-    "format": "PTDL_v2",
-    "startup": "/opt/vilo/run"
-  },
-  {
-    "id": "kavita",
-    "name": "ViLo kavita",
-    "cat": "Egyéb",
-    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/kavita",
-    "guide": "",
-    "image": "ghcr.io/lockgar/vilo-kavita:test-1",
-    "digest": null,
-    "variables": [],
-    "format": "PTDL_v2",
-    "startup": "/opt/vilo/run"
-  },
-  {
-    "id": "jellyfin",
-    "name": "ViLo jellyfin",
-    "cat": "Egyéb",
-    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/jellyfin",
-    "guide": "",
-    "image": "ghcr.io/lockgar/vilo-jellyfin:test-1",
+    "image": "ghcr.io/lockgar/vilo-snapcast:test-1",
     "digest": null,
     "variables": [],
     "format": "PTDL_v2",
@@ -933,6 +892,75 @@
     "startup": "/opt/vilo/run"
   },
   {
+    "id": "immich",
+    "name": "ViLo immich",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/immich",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-immich:test-1",
+    "digest": null,
+    "variables": [
+      "DB_HOST",
+      "DB_USER",
+      "DB_NAME",
+      "DB_PASSWORD",
+      "REDIS_HOST",
+      "REDIS_PASSWORD"
+    ],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "owncast",
+    "name": "ViLo owncast",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/owncast",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-owncast:test-1",
+    "digest": null,
+    "variables": [],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "localai",
+    "name": "ViLo localai",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/localai",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-localai:test-1",
+    "digest": null,
+    "variables": [
+      "SERVICE_PASSWORD"
+    ],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "libretranslate",
+    "name": "ViLo libretranslate",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/libretranslate",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-libretranslate:test-1",
+    "digest": null,
+    "variables": [],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "changedetection",
+    "name": "ViLo changedetection",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/changedetection",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-changedetection:test-1",
+    "digest": null,
+    "variables": [],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
     "id": "hedgedoc",
     "name": "ViLo hedgedoc",
     "cat": "Egyéb",
@@ -943,6 +971,120 @@
     "variables": [
       "SERVICE_PASSWORD"
     ],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "jellyfin",
+    "name": "ViLo jellyfin",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/jellyfin",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-jellyfin:test-1",
+    "digest": null,
+    "variables": [],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "anythingllm",
+    "name": "ViLo anythingllm",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/anythingllm",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-anythingllm:test-1",
+    "digest": null,
+    "variables": [
+      "SERVICE_PASSWORD"
+    ],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "komga",
+    "name": "ViLo komga",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/komga",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-komga:test-1",
+    "digest": null,
+    "variables": [],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "open-webui",
+    "name": "ViLo open-webui",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/open-webui",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-open-webui:test-1",
+    "digest": null,
+    "variables": [
+      "SERVICE_PASSWORD"
+    ],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "photoprism",
+    "name": "ViLo photoprism",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/photoprism",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-photoprism:test-1",
+    "digest": null,
+    "variables": [
+      "SERVICE_PASSWORD"
+    ],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "piper",
+    "name": "ViLo piper",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/piper",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-piper:test-1",
+    "digest": null,
+    "variables": [],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "freshrss",
+    "name": "ViLo freshrss",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/freshrss",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-freshrss:test-1",
+    "digest": null,
+    "variables": [],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "jellyseerr",
+    "name": "ViLo jellyseerr",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/jellyseerr",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-jellyseerr:test-1",
+    "digest": null,
+    "variables": [],
+    "format": "PTDL_v2",
+    "startup": "/opt/vilo/run"
+  },
+  {
+    "id": "kavita",
+    "name": "ViLo kavita",
+    "cat": "Egyéb",
+    "desc": "Experimental. Restrict access before startup. https://github.com/lockgar/vilo-eggs/tree/main/kavita",
+    "guide": "",
+    "image": "ghcr.io/lockgar/vilo-kavita:test-1",
+    "digest": null,
+    "variables": [],
     "format": "PTDL_v2",
     "startup": "/opt/vilo/run"
   }
