@@ -1,0 +1,27 @@
+name: Anonymous catalog checks
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/catalog.yml']
+permissions:
+  contents: read
+jobs:
+  public:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: |
+          export DOCKER_CONFIG=$(mktemp -d)
+          failed=0
+          for egg in */egg-*.json; do
+            tag=$(jq -er '.docker_images|first(.[])' "$egg")
+            if docker manifest inspect "$tag" > /dev/null; then
+              echo "AVAILABLE $tag"
+            else
+              echo "UNAVAILABLE $tag"
+              failed=1
+            fi
+          done
+          exit "$failed"
