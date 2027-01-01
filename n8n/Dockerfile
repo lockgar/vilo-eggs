@@ -1,5 +1,5 @@
 FROM n8nio/n8n:latest AS src
-FROM node:22-alpine
+FROM node:26-alpine
 USER root
 RUN if command -v apk; then apk add --no-cache curl tini; else apt-get update && apt-get install -y --no-install-recommends curl ca-certificates tini && rm -rf /var/lib/apt/lists/*; fi
 COPY --from=src /usr/local/lib/node_modules/n8n /usr/local/lib/node_modules/n8n
