@@ -13,6 +13,7 @@ ready() {
 ready /api/ping
 mkdir -p storage
 touch storage/.env
+export DATABASE_URL="file:$HOME/storage/anythingllm.db"
 export STORAGE_DIR="$HOME/storage" SERVER_PORT JWT_SECRET="$SERVICE_PASSWORD" DISABLE_TELEMETRY=true
 cd /app
 exec bash /usr/local/bin/docker-entrypoint.sh
